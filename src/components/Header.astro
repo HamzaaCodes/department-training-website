@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+import RegisterButton from "./RegisterButton.astro";
+import { site, navigation, isPlaceholderValue } from "../data/siteConfig.js";
+
+interface Props {
+  solid?: boolean;
+}
+const { solid = false } = Astro.props;
+const sub = isPlaceholderValue(site.institutionName) ? "Training & Workshops" : site.institutionName;
+---
+
+<header class:list={["site-header", { "site-header--solid": solid }]} data-header>
+  <div class="container site-header__inner">
+    <a href="/#top" class="brand" aria-label={`${site.departmentName}, home`}>
+      <img class="brand__logo" src={site.logo} alt="" width="48" height="48" />
+      <span class="brand__text">
+        <span class="brand__name">{site.shortName}</span>
+        <span class="brand__sub">{sub}</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Toggle navigation menu</span>
+      <Icon name="menu" class="icon-menu" />
+      <Icon name="close" class="icon-close" />
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-nav>
+      <ul class="site-nav__list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a class="site-nav__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <RegisterButton size="sm" />
+    </nav>
+  </div>
+</header>

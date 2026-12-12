@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { about } from "../data/siteConfig.js";
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__media-wrap reveal">
+      <figure class="about__media">
+        <img src={about.image} alt={about.imageAlt} width="800" height="600" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+    <div class="reveal" style="--reveal-delay: 120ms">
+      <p class="eyebrow">About Us</p>
+      <h2 class="section-title" id="about-title">{about.heading}</h2>
+      <p class="about__intro">{about.intro}</p>
+      <p class="about__body">{about.body}</p>
+      <ul class="highlights">
+        {
+          about.highlights.map((h) => (
+            <li class="highlight">
+              <span class="highlight__icon"><Icon name={h.icon} /></span>
+              <div>
+                <h3>{h.title}</h3>
+                <p>{h.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

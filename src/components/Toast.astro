@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden>
+  <Icon name="info" />
+  <p data-toast-text></p>
+  <button class="toast__close" type="button" data-toast-close>
+    <span class="sr-only">Dismiss message</span>
+    <Icon name="close" />
+  </button>
+</div>

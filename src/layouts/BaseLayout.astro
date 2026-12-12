@@ -1,0 +1,112 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/source-serif-4";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Toast from "../components/Toast.astro";
+import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import { site, contact, social, isPlaceholderValue } from "../data/siteConfig.js";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  solidHeader?: boolean;
+}
+
+const {
+  title,
+  description = site.seoDescription,
+  image = site.ogImage,
+  noindex = false,
+  solidHeader = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.departmentName}` : `${site.seoTitle} | ${site.departmentName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+/*
+ * Structured data: only include fields that hold real (non-placeholder) values,
+ * so no invented address or details are ever published to search engines.
+ */
+const orgName = !isPlaceholderValue(site.institutionName)
+  ? `${site.departmentName}, ${site.institutionName}`
+  : site.departmentName;
+const sameAs = Object.values(social).filter((u) => u && /^https?:\/\//.test(u));
+const schema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: orgName,
+  url: site.url,
+  logo: new URL(site.logo, Astro.site).href,
+  description: site.seoDescription,
+};
+if (!isPlaceholderValue(contact.address)) {
+  schema.address = { "@type": "PostalAddress", streetAddress: contact.address };
+}
+if (!isPlaceholderValue(contact.phone)) schema.telephone = contact.phone;
+if (!isPlaceholderValue(contact.email)) schema.email = contact.email;
+if (sameAs.length) schema.sameAs = sameAs;
+if (!isPlaceholderValue(site.institutionName)) {
+  schema.parentOrganization = { "@type": "Organization", name: site.institutionName };
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#78001d" />
+
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.departmentName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={site.locale} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {site.twitterHandle && <meta name="twitter:site" content={site.twitterHandle} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <!-- Mark JS as available (enables scroll animations without hiding content for no-JS users) -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header solid={solidHeader} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingWhatsApp />
+    <Toast />
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+import Icon from "./Icon.astro";
+import { getWhatsAppUrl } from "../data/siteConfig.js";
+const url = getWhatsAppUrl();
+---
+
+{
+  url && (
+    <a class="float-wa" href={url} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp (opens in a new tab)">
+      <Icon name="whatsapp" />
+    </a>
+  )
+}

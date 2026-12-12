@@ -1,0 +1,236 @@
+# Department Training & Registration Website
+
+A static, mobile-first marketing and registration website for a medical department's **in-person** training programs and workshops. Built with [Astro](https://astro.build), plain CSS and a small amount of vanilla JavaScript, and ready for Netlify.
+
+- No backend, no database, no login, no serverless functions.
+- Registration goes through an **external Google Form**.
+- All content lives in **one file**: `src/data/siteConfig.js`.
+
+---
+
+## 1. Run it locally
+
+Requirements: [Node.js](https://nodejs.org) 22.23.4 or newer (Node 24 LTS recommended).
+
+```bash
+npm install        # install dependencies (first time only)
+npm run dev        # start local dev server → http://localhost:4321
+npm run build      # create the production site in dist/
+npm run preview    # preview the production build locally
+```
+
+---
+
+## 2. Project structure
+
+```
+├── astro.config.mjs        Astro config (static output + sitemap)
+├── netlify.toml            Netlify build settings & headers
+├── public/                 Files served as-is
+│   ├── images/             Logo, hero, about, programs/, gallery/, testimonials/
+│   ├── videos/             Self-hosted promo videos (optional)
+│   ├── favicon/            Favicons
+│   └── site.webmanifest
+└── src/
+    ├── data/siteConfig.js  ← ALL editable content
+    ├── components/         Header, Hero, About, Programs, ProgramCard, WhyChoose,
+    │                       Gallery, RegistrationSteps, Fees, Testimonials,
+    │                       Contact, Footer, RegisterButton, Icon, …
+    ├── layouts/BaseLayout.astro   SEO meta, Open Graph, schema, header/footer
+    ├── pages/              index, privacy, 404, robots.txt
+    ├── scripts/main.js     Mobile menu, lightbox, notices, scroll reveal
+    └── styles/global.css   Design system & all styles
+```
+
+---
+
+## 3. Editing content
+
+Open **`src/data/siteConfig.js`**. It is organised into numbered sections with comments.
+
+| What | Where in `siteConfig.js` |
+| --- | --- |
+| Department / institution name, site URL, SEO text | `site` |
+| Google Form / registration links | `registration` (top of file) |
+| Hero text and background image | `hero` |
+| About section | `about` |
+| Training programs (title, description, duration, fee, dates, image, form link) | `programs` |
+| Currency | `currency` (default `"PKR"`) |
+| Why Choose Us items | `whyChoose` |
+| Gallery photos & videos | `gallery` |
+| Registration steps | `registrationSteps` |
+| Bank / JazzCash / Easypaisa details | `payment` |
+| Testimonials | `testimonials` |
+| Address, phone, email, WhatsApp, map | `contact` |
+| Social media links | `social` |
+
+**Placeholder rules**
+
+- Text in `[square brackets]` is a placeholder.
+- `isPlaceholder: true` (programs, gallery, payment) and `isSample: true` (testimonials) show a visible **"Sample"** label on the site. Change them to `false` once the content is real.
+- Empty phone, email, WhatsApp, map and social values are hidden automatically or shown as "to be added". The site never shows a broken link.
+
+### 3.1 Registration URL (Google Form)
+
+1. Create the form in Google Forms → **Send** → link icon → copy the link.
+2. In `siteConfig.js`, replace the value of `GOOGLE_FORM_URL`:
+   ```js
+   const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQL.../viewform";
+   ```
+   Every **Register Now** button updates automatically and opens the form in a new tab.
+3. *(Optional)* Give a program its own form by setting that program's `registrationUrl`. Programs with an empty `registrationUrl` use the general link.
+
+While the URL still contains `REPLACE_WITH`, Register buttons show a "registration opening soon" message instead of opening a broken page.
+
+> Tip: add a **file-upload** question to your Google Form so participants can upload their payment receipt.
+
+### 3.2 Training programs & fees
+
+Edit each entry in `programs`:
+
+```js
+{
+  id: "cataract-surgery",              // unique, lowercase, no spaces
+  title: "Cataract Surgery Training",
+  description: "Short description…",
+  duration: "2 days",
+  fee: 25000,                          // number, or null → "To be announced"
+  dates: ["15–16 March 2027", "10–11 May 2027"],
+  image: "/images/programs/cataract.jpg",
+  imageAlt: "Participant practising phacoemulsification on a wet-lab model",
+  registrationUrl: "",                 // optional program-specific form
+  isPlaceholder: false,                // removes the "Sample details" label
+}
+```
+
+Add or remove programs by adding or removing entries. The fee table updates itself.
+
+### 3.3 Payment details
+
+Fill in the `payment.methods[].details` values (bank name, account title, account number / IBAN, JazzCash / Easypaisa number), then set `payment.isPlaceholder: false` to remove the warning banner.
+**Never** enter passwords, PINs, OTPs or card numbers.
+
+### 3.4 Contact, WhatsApp & map
+
+- `phone`: e.g. `"+92 300 1234567"`
+- `email`: e.g. `"training@hospital.org"`
+- `whatsappNumber`: digits only, international format, e.g. `"923001234567"`. When this is set, a floating WhatsApp button appears.
+- `mapEmbedUrl`: Google Maps → **Share** → **Embed a map** → copy only the URL inside `src="…"`.
+- `mapLink`: Google Maps → **Share** → **Copy link**.
+
+---
+
+## 4. Replacing images, logo & videos
+
+Put files in `public/` and update the path in `siteConfig.js` (paths start with `/`, e.g. `public/images/hero.jpg` → `"/images/hero.jpg"`).
+
+| Image | Config key | Recommended size |
+| --- | --- | --- |
+| Logo | `site.logo` | Square SVG or PNG, ≥ 192×192, works on a white circle |
+| Hero background | `hero.backgroundImage` | Landscape JPG/WebP, 1920×1080, **< 300 KB** |
+| About image | `about.image` | 1200×900 (4:3) |
+| Program images | `programs[].image` | 1280×800 (16:10) |
+| Gallery photos | `gallery.items[]` | ~1200×1200, the first one is shown large |
+| Testimonial photos | `testimonials.items[].photo` | Square, ~200×200 |
+| Social share image | `site.ogImage` | **1200×630 JPG** |
+| Favicon | `public/favicon/` | Replace `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` |
+
+**Image optimisation:** compress photos before adding them, e.g. with [Squoosh](https://squoosh.app) (free, in-browser). Choose WebP or JPG at quality 75–80. Keep each photo under ~300 KB. All images below the hero are lazy-loaded automatically.
+
+Always write a meaningful `alt` / `imageAlt` describing the image. It helps accessibility and SEO.
+
+After replacing placeholders, you can delete the unused `*-placeholder.svg` files.
+
+### Videos
+
+In `gallery.items`, either:
+
+```js
+// Self-hosted (put the file in public/videos/; keep under ~20 MB, MP4/H.264)
+{ type: "video", src: "/videos/promo.mp4", poster: "/images/gallery/promo-poster.jpg",
+  alt: "Promotional video of the wet-lab training", caption: "Inside our wet-lab" },
+
+// YouTube (recommended for longer videos; loads only when clicked)
+{ type: "youtube", youtubeId: "YOUR_VIDEO_ID", poster: "",
+  alt: "Promotional video", caption: "Program overview" },
+```
+
+The `youtubeId` is the part after `v=` in a YouTube URL.
+
+---
+
+## 5. Deploy to Netlify
+
+### Option A: Connect a GitHub repository (recommended, auto-deploys on every change)
+
+1. Create a **new empty repository** on GitHub (private is fine).
+2. In this project folder:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial website"
+   git branch -M main
+   git remote add origin https://github.com/<your-account>/<repo-name>.git
+   git push -u origin main
+   ```
+3. Log in to [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project** → **GitHub** → choose the repository.
+4. Netlify reads `netlify.toml` automatically. Confirm:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+   - (Node version 24 is set in `netlify.toml`.)
+5. Click **Deploy**. You'll get a URL like `https://random-name.netlify.app`.
+6. *(Optional)* **Site configuration → Change site name** to pick a nicer subdomain.
+7. Put the final URL in `site.url` in `siteConfig.js`, commit and push. This is needed for correct SEO, the sitemap and social previews.
+
+### Option B: Manual drag-and-drop (no GitHub)
+
+1. Run `npm run build`.
+2. Go to [app.netlify.com/drop](https://app.netlify.com/drop) and drag the **`dist`** folder onto the page.
+3. Repeat (build + drag) whenever you change content.
+
+### Custom domain (optional)
+
+Netlify → **Domain management** → **Add a domain** and follow the DNS instructions. HTTPS is provided free. Then update `site.url`.
+
+### After going live
+
+- Submit `https://your-domain/sitemap-index.xml` in [Google Search Console](https://search.google.com/search-console).
+- Test the social preview with the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
+
+---
+
+## 6. SEO & accessibility features
+
+- Unique page titles, meta descriptions, canonical URLs
+- Open Graph & Twitter card metadata (`site.ogImage`)
+- `EducationalOrganization` JSON-LD that only includes **real** details (placeholders are left out automatically)
+- Auto-generated `sitemap-index.xml` and `robots.txt`
+- Semantic HTML, a single `<h1>`, logical heading order
+- Skip link, keyboard-accessible menu and lightbox (Esc / arrow keys), visible focus rings
+- Respects "reduced motion" settings; content stays visible without JavaScript
+- Self-hosted fonts, explicit image dimensions (no layout shift), lazy-loaded images, under 4 KB of JavaScript
+
+---
+
+## 7. Information still needed from the department
+
+- [ ] Official department name and short name (`site.departmentName`, `site.shortName`)
+- [ ] Hospital / institution name (`site.institutionName`)
+- [ ] Department logo (SVG or PNG)
+- [ ] Final website URL / domain (`site.url`)
+- [ ] Google Form registration link(s), general and/or per program
+- [ ] Department introduction, training objectives, faculty description, facilities list (`about`)
+- [ ] Confirmed list of training programs, with for each one: title, description, duration, fee, dates, photo
+- [ ] Hero background photo (wet-lab / surgical training, landscape)
+- [ ] About-section photo
+- [ ] Gallery photos (6+ recommended), with short captions
+- [ ] Promotional video (MP4 file or YouTube link), optional
+- [ ] Bank transfer details (bank, account title, account number, IBAN, branch)
+- [ ] JazzCash / Easypaisa details (account title, mobile account number)
+- [ ] Payment reference and verification procedure (confirm or edit the default text)
+- [ ] Genuine testimonials, with participants' permission (name, institution/country, text, optional photo)
+- [ ] Address, phone, email, WhatsApp number, office hours
+- [ ] Google Maps embed URL and share link
+- [ ] Social media links (Facebook, Instagram, YouTube, LinkedIn, X)
+- [ ] Social share image (1200×630), optional; a generic one is included
+- [ ] Review of the privacy notice (`src/pages/privacy.astro`)

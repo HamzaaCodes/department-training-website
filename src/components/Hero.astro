@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import RegisterButton from "./RegisterButton.astro";
+import { site, hero } from "../data/siteConfig.js";
+const isPlaceholderImage = hero.backgroundImage.includes("placeholder");
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <img
+    class="hero__bg"
+    src={hero.backgroundImage}
+    alt={hero.backgroundAlt}
+    width="1920"
+    height="1080"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__eyebrow">{hero.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title">{site.departmentName} Training Programs</h1>
+      <p class="hero__subtitle">{hero.subtitle}</p>
+      <p class="hero__text">{hero.supportingText}</p>
+      <div class="hero__actions">
+        <RegisterButton size="lg" label={hero.ctaLabel} />
+        <a href="#programs" class="btn btn--lg btn--ghost-light">{hero.secondaryCtaLabel}</a>
+      </div>
+      <ul class="hero__facts">
+        <li><Icon name="hand" />Hands-on practice</li>
+        <li><Icon name="shield" />Supervised sessions</li>
+        <li><Icon name="building" />In-person at the department</li>
+      </ul>
+    </div>
+  </div>
+  {isPlaceholderImage && <p class="hero__placeholder-note">Placeholder background image</p>}
+</section>

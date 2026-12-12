@@ -1,0 +1,61 @@
+---
+import Icon from "./Icon.astro";
+import { testimonials } from "../data/siteConfig.js";
+
+function initials(name: string) {
+  const clean = name.replace(/[\[\]]/g, "").trim();
+  if (!clean) return "?";
+  return clean
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+const hasSamples = testimonials.items.some((t) => t.isSample);
+---
+
+<section class="section section--gray" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="section-title" id="testimonials-title">{testimonials.heading}</h2>
+      <p class="section-lead">{testimonials.intro}</p>
+    </div>
+
+    <div class="testimonials-grid">
+      {
+        testimonials.items.map((t, i) => (
+          <figure class="testimonial reveal" style={`--reveal-delay: ${i * 100}ms`}>
+            {t.isSample && <span class="badge-sample testimonial__badge">Sample testimonial</span>}
+            <Icon name="quote" class="testimonial__quote-mark" />
+            <blockquote>
+              <p>{t.text}</p>
+            </blockquote>
+            <figcaption>
+              <span class="testimonial__avatar" aria-hidden="true">
+                {t.photo ? (
+                  <img src={t.photo} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                ) : (
+                  initials(t.name)
+                )}
+              </span>
+              <span>
+                <cite class="testimonial__name">{t.name}</cite>
+                {t.affiliation && <span class="testimonial__aff">{t.affiliation}</span>}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      hasSamples && (
+        <div class="notice programs-note">
+          <Icon name="info" />
+          <p>Testimonials marked “Sample” are placeholders, not genuine reviews. They will be replaced with real participant feedback.</p>
+        </div>
+      )
+    }
+  </div>
+</section>

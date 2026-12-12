@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Programs from "../components/Programs.astro";
+import WhyChoose from "../components/WhyChoose.astro";
+import Gallery from "../components/Gallery.astro";
+import RegistrationSteps from "../components/RegistrationSteps.astro";
+import Fees from "../components/Fees.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Contact from "../components/Contact.astro";
+import { hero } from "../data/siteConfig.js";
+---
+
+<BaseLayout>
+  <link slot="head" rel="preload" as="image" href={hero.backgroundImage} fetchpriority="high" />
+  <Hero />
+  <About />
+  <Programs />
+  <WhyChoose />
+  <Gallery />
+  <RegistrationSteps />
+  <Fees />
+  <Testimonials />
+  <Contact />
+</BaseLayout>

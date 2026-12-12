@@ -1,0 +1,42 @@
+---
+/**
+ * Register Now button.
+ * - Configured URL  → opens the Google Form in a new tab.
+ * - Not configured  → links to #contact and (with JS) shows a friendly notice,
+ *   so visitors never land on a broken form URL.
+ */
+import Icon from "./Icon.astro";
+import { getRegistrationUrl, registration } from "../data/siteConfig.js";
+
+interface Props {
+  program?: { title?: string; registrationUrl?: string };
+  label?: string;
+  class?: string;
+  size?: "sm" | "md" | "lg";
+  block?: boolean;
+}
+
+const { program, label = "Register Now", class: className = "", size = "md", block = false } = Astro.props;
+const url = getRegistrationUrl(program);
+const classes = ["btn", size !== "md" && `btn--${size}`, block && "btn--block", className].filter(Boolean).join(" ");
+const accessibleLabel = program?.title ? `${label}: ${program.title} (opens in a new tab)` : `${label} (opens in a new tab)`;
+---
+
+{
+  url ? (
+    <a href={url} class={classes} target="_blank" rel="noopener noreferrer" aria-label={accessibleLabel}>
+      {label}
+      <Icon name="arrowRight" />
+    </a>
+  ) : (
+    <a
+      href="#contact"
+      class={classes}
+      data-pending={registration.notConfiguredMessage}
+      aria-label={program?.title ? `${label}: ${program.title}` : label}
+    >
+      {label}
+      <Icon name="arrowRight" />
+    </a>
+  )
+}

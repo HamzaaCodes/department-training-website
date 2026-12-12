@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import { social } from "../data/siteConfig.js";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const labels: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+  x: "X (Twitter)",
+};
+const links = Object.entries(social).filter(([, url]) => url && /^https?:\/\//.test(url));
+---
+
+{
+  links.length > 0 && (
+    <ul class:list={["social-links", className]}>
+      {links.map(([key, url]) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${labels[key] ?? key} (opens in a new tab)`}>
+            <Icon name={key} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

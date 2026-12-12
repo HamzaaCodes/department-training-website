@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+import RegisterButton from "./RegisterButton.astro";
+import { formatFee } from "../data/siteConfig.js";
+
+interface Props {
+  program: {
+    id: string;
+    title: string;
+    description: string;
+    duration?: string;
+    fee?: number | string | null;
+    dates?: string[];
+    image?: string;
+    imageAlt?: string;
+    registrationUrl?: string;
+    isPlaceholder?: boolean;
+  };
+  index?: number;
+}
+const { program, index = 0 } = Astro.props;
+const titleId = `program-${program.id}`;
+---
+
+<article class="program-card reveal" style={`--reveal-delay: ${index * 90}ms`} aria-labelledby={titleId}>
+  <div class="program-card__media">
+    {program.image && (
+      <img src={program.image} alt={program.imageAlt || program.title} width="640" height="400" loading="lazy" decoding="async" />
+    )}
+    {program.isPlaceholder && (
+      <span class="badge-sample program-card__badge">Sample details · to be confirmed</span>
+    )}
+  </div>
+  <div class="program-card__body">
+    <h3 class="program-card__title" id={titleId}>{program.title}</h3>
+    <p class="program-card__desc">{program.description}</p>
+    <dl class="program-meta">
+      {program.duration && (
+        <div>
+          <Icon name="clock" />
+          <span><dt>Duration</dt><dd>{program.duration}</dd></span>
+        </div>
+      )}
+      <div>
+        <Icon name="banknote" />
+        <span><dt>Training Fee</dt><dd class="fee">{formatFee(program.fee)}</dd></span>
+      </div>
+      {program.dates && program.dates.length > 0 && (
+        <div>
+          <Icon name="calendar" />
+          <span><dt>Available Dates</dt><dd>{program.dates.join(" · ")}</dd></span>
+        </div>
+      )}
+    </dl>
+    <RegisterButton program={program} block />
+  </div>
+</article>

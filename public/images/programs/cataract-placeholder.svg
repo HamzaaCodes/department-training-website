@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a0020"/><stop offset="1" stop-color="#3d000f"/></linearGradient>
+    <radialGradient id="r" cx="0.7" cy="0.25" r="0.7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <rect width="640" height="400" fill="url(#p)"/>
+  <rect width="640" height="400" fill="url(#r)"/>
+  <circle cx="320" cy="168" r="80" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="320" cy="168" r="112.00000000000001" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="1.5"/>
+  
+  <g transform="translate(320 168) scale(0.9523809523809523)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-40 0 C-26 -22 26 -22 40 0 C26 22 -26 22 -40 0 Z"/>
+    <circle r="13"/>
+    <circle r="5" fill="#ffffff"/>
+  </g>
+  <text x="320" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="1">Cataract Surgery</text>
+  <text x="320" y="318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffd9df">PLACEHOLDER · Program image</text>
+</svg>

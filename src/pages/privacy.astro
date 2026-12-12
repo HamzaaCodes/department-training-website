@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, contact, isPlaceholderValue } from "../data/siteConfig.js";
+const owner = isPlaceholderValue(site.institutionName) ? site.departmentName : `${site.departmentName}, ${site.institutionName}`;
+---
+
+<BaseLayout title="Privacy Notice" description={`Privacy notice for the ${site.departmentName} training website.`} solidHeader>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Privacy Notice</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        This website is operated by {owner} to provide information about in-person training programs and to direct
+        visitors to the registration form.
+      </p>
+
+      <h2>Information we collect on this website</h2>
+      <p>
+        This website does not have user accounts, does not use a database, and does not collect personal information
+        directly. It does not set advertising or tracking cookies.
+      </p>
+
+      <h2>Registration forms</h2>
+      <p>
+        Registration is handled through an external Google Form. Information you submit there (such as your name,
+        contact details, professional details and payment proof) is collected by the department through Google Forms and
+        is also subject to
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+        The department uses this information only to process your registration, verify payment and contact you about
+        the training program.
+      </p>
+
+      <h2>Payments</h2>
+      <p>
+        Payments are made directly by bank transfer or mobile wallet. This website never asks for card numbers, PINs,
+        one-time passwords or online banking passwords. Do not share these with anyone.
+      </p>
+
+      <h2>Third-party services</h2>
+      <ul>
+        <li>Google Forms: registration.</li>
+        <li>Google Maps: embedded location map (if shown).</li>
+        <li>WhatsApp: optional contact via click-to-chat link.</li>
+        <li>YouTube: embedded videos (if shown), loaded only when you press play.</li>
+      </ul>
+      <p>These services may process data according to their own privacy policies when you use them.</p>
+
+      <h2>Contact</h2>
+      <p>
+        For questions about this notice or your registration data, please contact the department
+        {!isPlaceholderValue(contact.email) ? <>at <a href={`mailto:${contact.email}`}>{contact.email}</a></> : <>using the details on the <a href="/#contact">contact section</a></>}.
+      </p>
+      <p><a href="/">← Back to home</a></p>
+    </div>
+  </section>
+</BaseLayout>

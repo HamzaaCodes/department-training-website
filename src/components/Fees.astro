@@ -1,0 +1,105 @@
+---
+import Icon from "./Icon.astro";
+import { payment, programs, currency, formatFee } from "../data/siteConfig.js";
+---
+
+<section class="section" id="fees" aria-labelledby="fees-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Fees &amp; Payment</p>
+      <h2 class="section-title" id="fees-title">{payment.heading}</h2>
+      <p class="section-lead">{payment.intro}</p>
+    </div>
+
+    <div class="fees-layout">
+      <div class="reveal">
+        <div class="fee-table-wrap">
+          <table class="fee-table">
+            <caption>Training Fees ({currency})</caption>
+            <thead>
+              <tr>
+                <th scope="col">Program</th>
+                <th scope="col">Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                programs.map((p) => (
+                  <tr>
+                    <th scope="row">
+                      {p.title}
+                      {p.duration && <small>{p.duration}</small>}
+                    </th>
+                    <td>
+                      {formatFee(p.fee)}
+                      {p.isPlaceholder && <small>Sample, to be confirmed</small>}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="reveal" style="--reveal-delay: 120ms">
+        {
+          payment.isPlaceholder && (
+            <div class="notice" style="margin-bottom: 1.25rem">
+              <Icon name="info" />
+              <p>
+                Payment account details below are <strong>placeholders</strong>. Please do not make any payment until
+                the department publishes the official account details.
+              </p>
+            </div>
+          )
+        }
+
+        <div class="pay-methods">
+          {
+            payment.methods.map((m) => (
+              <div class="pay-card">
+                <div class="pay-card__head">
+                  <Icon name={m.icon} />
+                  <h3>{m.title}</h3>
+                </div>
+                <dl>
+                  {m.details.map((d) => (
+                    <div>
+                      <dt>{d.label}</dt>
+                      <dd>{d.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="pay-info">
+          <div class="pay-info__item">
+            <Icon name="receipt" />
+            <div>
+              <h3>Payment Reference</h3>
+              <p>{payment.referenceInstructions}</p>
+            </div>
+          </div>
+          <div class="pay-info__item">
+            <Icon name="checkCircle" />
+            <div>
+              <h3>Payment Verification</h3>
+              <p>{payment.verificationInstructions}</p>
+            </div>
+          </div>
+          <div class="pay-info__item pay-info__item--safety">
+            <Icon name="shieldAlert" />
+            <div>
+              <h3>Stay Safe</h3>
+              <p>{payment.safetyNote}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

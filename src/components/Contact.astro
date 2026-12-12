@@ -1,0 +1,119 @@
+---
+import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
+import RegisterButton from "./RegisterButton.astro";
+import { site, contact, getWhatsAppUrl, isPlaceholderValue, isConfiguredUrl } from "../data/siteConfig.js";
+
+const whatsappUrl = getWhatsAppUrl();
+const phoneOk = !isPlaceholderValue(contact.phone);
+const emailOk = !isPlaceholderValue(contact.email);
+const mapEmbedOk = isConfiguredUrl(contact.mapEmbedUrl);
+const mapLinkOk = isConfiguredUrl(contact.mapLink);
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Get in Touch</p>
+      <h2 class="section-title" id="contact-title">{contact.heading}</h2>
+      <p class="section-lead">{contact.intro}</p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="reveal">
+        <ul class="contact-list">
+          <li class="contact-item">
+            <span class="contact-item__icon"><Icon name="building" /></span>
+            <div>
+              <span class="contact-item__label">Department</span>
+              <span class="contact-item__value">{site.departmentName}<br />{site.institutionName}</span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__icon"><Icon name="mapPin" /></span>
+            <div>
+              <span class="contact-item__label">Address</span>
+              <span class="contact-item__value">
+                {contact.address}
+                {mapLinkOk && (
+                  <>
+                    <br />
+                    <a href={contact.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                  </>
+                )}
+              </span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__icon"><Icon name="phone" /></span>
+            <div>
+              <span class="contact-item__label">Phone</span>
+              <span class="contact-item__value">
+                {phoneOk ? (
+                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
+                ) : (
+                  <span class="pending">[Phone number to be added]</span>
+                )}
+              </span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__icon"><Icon name="mail" /></span>
+            <div>
+              <span class="contact-item__label">Email</span>
+              <span class="contact-item__value">
+                {emailOk ? (
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                ) : (
+                  <span class="pending">[Email address to be added]</span>
+                )}
+              </span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__icon"><Icon name="clock" /></span>
+            <div>
+              <span class="contact-item__label">Office Hours</span>
+              <span class="contact-item__value">{contact.officeHours}</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contact-actions">
+          {whatsappUrl ? (
+            <a class="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)">
+              <Icon name="whatsapp" />
+              Chat on WhatsApp
+            </a>
+          ) : (
+            <a class="btn btn--whatsapp" href="#contact" data-pending="The department's WhatsApp number will be added soon.">
+              <Icon name="whatsapp" />
+              Chat on WhatsApp
+            </a>
+          )}
+          <RegisterButton />
+        </div>
+
+        <SocialLinks class="contact-social" />
+      </div>
+
+      <div class="map-box reveal" style="--reveal-delay: 120ms">
+        {mapEmbedOk ? (
+          <iframe
+            src={contact.mapEmbedUrl}
+            title={`Map showing the location of ${site.departmentName}`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          />
+        ) : (
+          <div class="map-placeholder">
+            <Icon name="mapPin" />
+            <strong>Map placeholder</strong>
+            <p>The department's Google Maps location will appear here once it is added to the site configuration.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

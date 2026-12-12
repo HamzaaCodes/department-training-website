@@ -1,0 +1,111 @@
+---
+import Icon from "./Icon.astro";
+import { gallery } from "../data/siteConfig.js";
+
+const images = gallery.items.filter((i) => i.type === "image");
+const videos = gallery.items.filter((i) => i.type === "video" || i.type === "youtube");
+const hasPlaceholders = gallery.items.some((i) => i.isPlaceholder);
+---
+
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2 class="section-title" id="gallery-title">{gallery.heading}</h2>
+      <p class="section-lead">{gallery.intro}</p>
+    </div>
+
+    {
+      images.length > 0 && (
+        <ul class="gallery-grid reveal" data-gallery>
+          {images.map((item, i) => (
+            <li class="gallery-item">
+              <button
+                type="button"
+                class="gallery-item__btn"
+                data-lightbox-index={i}
+                data-src={item.src}
+                data-alt={item.alt}
+                data-caption={item.caption || ""}
+                aria-label={`View larger image: ${item.alt}`}
+              >
+                <img src={item.src} alt={item.alt} width="800" height="800" loading="lazy" decoding="async" />
+                <span class="gallery-item__zoom" aria-hidden="true"><Icon name="zoom" /></span>
+                {item.caption && <span class="gallery-item__caption">{item.caption}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      videos.length > 0 && (
+        <ul class="video-grid reveal">
+          {videos.map((item) => (
+            <li class="gallery-item gallery-item--video">
+              {item.type === "youtube" && item.youtubeId ? (
+                <button
+                  type="button"
+                  class="yt-lite"
+                  data-youtube={item.youtubeId}
+                  data-title={item.alt}
+                  aria-label={`Play video: ${item.alt}`}
+                >
+                  <img
+                    src={item.poster || `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
+                    alt=""
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="play-icon" aria-hidden="true"><Icon name="play" /></span>
+                  {item.caption && <span class="gallery-item__caption">{item.caption}</span>}
+                </button>
+              ) : item.type === "video" && item.src ? (
+                <video controls preload="none" playsinline poster={item.poster || undefined} aria-label={item.alt}>
+                  <source src={item.src} type={item.src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+                  Your browser does not support embedded video.
+                </video>
+              ) : (
+                <div class="video-placeholder" role="img" aria-label={`${item.alt} (placeholder, video not yet added)`}>
+                  {item.poster && <img src={item.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
+                  <span class="play-icon" aria-hidden="true"><Icon name="play" /></span>
+                  <span class="badge-sample video-placeholder__label">Video placeholder</span>
+                  {item.caption && <span class="gallery-item__caption">{item.caption}</span>}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      hasPlaceholders && (
+        <div class="notice programs-note">
+          <Icon name="info" />
+          <p>Gallery images and video shown here are placeholders and will be replaced with photographs from the department.</p>
+        </div>
+      )
+    }
+  </div>
+
+  <dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+    <span class="lightbox__counter" data-lightbox-counter></span>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="data:," alt="" data-lightbox-img />
+      <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev>
+      <span class="sr-only">Previous image</span><Icon name="chevronLeft" />
+    </button>
+    <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next>
+      <span class="sr-only">Next image</span><Icon name="chevronRight" />
+    </button>
+    <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close>
+      <span class="sr-only">Close image viewer</span><Icon name="close" />
+    </button>
+  </dialog>
+</section>

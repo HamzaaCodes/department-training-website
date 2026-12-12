@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
+import { site, contact, navigation, isPlaceholderValue } from "../data/siteConfig.js";
+
+const year = new Date().getFullYear();
+const owner = isPlaceholderValue(site.institutionName)
+  ? site.departmentName
+  : `${site.departmentName}, ${site.institutionName}`;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/#top" class="brand">
+          <img class="brand__logo" src={site.logo} alt="" width="48" height="48" loading="lazy" />
+          <span class="brand__text">
+            <span class="brand__name">{site.departmentName}</span>
+            <span class="brand__sub">{isPlaceholderValue(site.institutionName) ? "Training & Workshops" : site.institutionName}</span>
+          </span>
+        </a>
+        <p>Hands-on, supervised, in-person training programs and workshops held at the department.</p>
+        <SocialLinks class="footer-social" />
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul class="footer-links">
+          {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/#fees">Fees &amp; Payment</a></li>
+          <li><a href="/privacy/">Privacy Notice</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Contact</h2>
+        <ul class="footer-contact">
+          <li><Icon name="mapPin" /><span>{contact.address}</span></li>
+          {!isPlaceholderValue(contact.phone) && (
+            <li><Icon name="phone" /><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>
+          )}
+          {!isPlaceholderValue(contact.email) && (
+            <li><Icon name="mail" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          )}
+          <li><Icon name="clock" /><span>{contact.officeHours}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {year} {owner}. All rights reserved.</p>
+      <p><a href="/privacy/">Privacy Notice</a></p>
+    </div>
+  </div>
+</footer>
