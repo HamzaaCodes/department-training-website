@@ -1,6 +1,7 @@
 ---
+import Icon from "./Icon.astro";
 import RegisterButton from "./RegisterButton.astro";
-import { registrationSteps } from "../data/siteConfig.js";
+import { registrationSteps, programs } from "../data/siteConfig.js";
 ---
 
 <section class="section section--gray" id="register" aria-labelledby="register-title">
@@ -11,10 +12,10 @@ import { registrationSteps } from "../data/siteConfig.js";
       <p class="section-lead">{registrationSteps.intro}</p>
     </div>
 
-    <ol class="steps">
+    <ol class="steps steps--5">
       {
         registrationSteps.steps.map((step, i) => (
-          <li class="step reveal" style={`--reveal-delay: ${i * 100}ms`}>
+          <li class="step reveal" style={`--reveal-delay: ${i * 90}ms`}>
             <span class="step__num" aria-hidden="true">{i + 1}</span>
             <h3>
               <span class="sr-only">Step {i + 1}: </span>
@@ -27,11 +28,11 @@ import { registrationSteps } from "../data/siteConfig.js";
     </ol>
 
     <div class="register-cta reveal">
-      <p>
-        <strong>Ready to register?</strong>
-        {registrationSteps.note}
-      </p>
-      <RegisterButton size="lg" />
+      <div>
+        <p><strong>{registrationSteps.note}</strong></p>
+        <p class="register-cta__sub"><Icon name="building" />{registrationSteps.inPersonNote}</p>
+      </div>
+      <RegisterButton size="lg" program={programs[0]} label="Register Now" />
     </div>
   </div>
 </section>

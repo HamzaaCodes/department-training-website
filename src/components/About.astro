@@ -7,14 +7,13 @@ import { about } from "../data/siteConfig.js";
   <div class="container about">
     <div class="about__media-wrap reveal">
       <figure class="about__media">
-        <img src={about.image} alt={about.imageAlt} width="800" height="600" loading="lazy" decoding="async" />
+        <img src={about.image} alt={about.imageAlt} width="1100" height="880" loading="lazy" decoding="async" />
       </figure>
     </div>
     <div class="reveal" style="--reveal-delay: 120ms">
       <p class="eyebrow">About Us</p>
       <h2 class="section-title" id="about-title">{about.heading}</h2>
-      <p class="about__intro">{about.intro}</p>
-      <p class="about__body">{about.body}</p>
+      {about.paragraphs.map((p) => <p class="about__intro">{p}</p>)}
       <ul class="highlights">
         {
           about.highlights.map((h) => (

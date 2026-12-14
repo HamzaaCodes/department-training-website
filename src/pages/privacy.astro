@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, contact, isPlaceholderValue } from "../data/siteConfig.js";
-const owner = isPlaceholderValue(site.institutionName) ? site.departmentName : `${site.departmentName}, ${site.institutionName}`;
+const owner = `${site.departmentName}, ${site.institutionName}`;
 ---
 
-<BaseLayout title="Privacy Notice" description={`Privacy notice for the ${site.departmentName} training website.`} solidHeader>
+<BaseLayout title="Privacy Notice" description={`Privacy notice for the ${site.name} website, ${site.departmentName}, ${site.institutionName}.`} solidHeader>
   <section class="page-hero">
     <div class="container">
       <h1>Privacy Notice</h1>
@@ -13,7 +13,7 @@ const owner = isPlaceholderValue(site.institutionName) ? site.departmentName : `
   <section class="section">
     <div class="container prose">
       <p>
-        This website is operated by {owner} to provide information about in-person training programs and to direct
+        This {site.name} website is operated by the {owner} to provide information about in-person wetlab training and to direct
         visitors to the registration form.
       </p>
 
@@ -35,16 +35,15 @@ const owner = isPlaceholderValue(site.institutionName) ? site.departmentName : `
 
       <h2>Payments</h2>
       <p>
-        Payments are made directly by bank transfer or mobile wallet. This website never asks for card numbers, PINs,
+        Fees are paid according to the payment instructions issued by the department. This website never asks for card numbers, PINs,
         one-time passwords or online banking passwords. Do not share these with anyone.
       </p>
 
       <h2>Third-party services</h2>
       <ul>
         <li>Google Forms: registration.</li>
-        <li>Google Maps: embedded location map (if shown).</li>
-        <li>WhatsApp: optional contact via click-to-chat link.</li>
-        <li>YouTube: embedded videos (if shown), loaded only when you press play.</li>
+        <li>Google Maps: embedded location map and location link.</li>
+                <li>YouTube: embedded videos (if shown), loaded only when you press play.</li>
       </ul>
       <p>These services may process data according to their own privacy policies when you use them.</p>
 

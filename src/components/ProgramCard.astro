@@ -14,44 +14,57 @@ interface Props {
     image?: string;
     imageAlt?: string;
     registrationUrl?: string;
-    isPlaceholder?: boolean;
+    ctaLabel?: string;
   };
   index?: number;
+  /** Larger side-by-side layout, used when only one program is offered. */
+  featured?: boolean;
 }
-const { program, index = 0 } = Astro.props;
+const { program, index = 0, featured = false } = Astro.props;
 const titleId = `program-${program.id}`;
 ---
 
-<article class="program-card reveal" style={`--reveal-delay: ${index * 90}ms`} aria-labelledby={titleId}>
+<article
+  class:list={["program-card reveal", { "program-card--featured": featured }]}
+  style={`--reveal-delay: ${index * 90}ms`}
+  aria-labelledby={titleId}
+>
   <div class="program-card__media">
     {program.image && (
-      <img src={program.image} alt={program.imageAlt || program.title} width="640" height="400" loading="lazy" decoding="async" />
+      <img src={program.image} alt={program.imageAlt || program.title} width="1200" height="675" loading="lazy" decoding="async" />
     )}
-    {program.isPlaceholder && (
-      <span class="badge-sample program-card__badge">Sample details · to be confirmed</span>
-    )}
+    <span class="program-card__tag">In-person · Wetlab</span>
   </div>
   <div class="program-card__body">
     <h3 class="program-card__title" id={titleId}>{program.title}</h3>
     <p class="program-card__desc">{program.description}</p>
-    <dl class="program-meta">
-      {program.duration && (
-        <div>
-          <Icon name="clock" />
-          <span><dt>Duration</dt><dd>{program.duration}</dd></span>
-        </div>
-      )}
-      <div>
-        <Icon name="banknote" />
-        <span><dt>Training Fee</dt><dd class="fee">{formatFee(program.fee)}</dd></span>
-      </div>
-      {program.dates && program.dates.length > 0 && (
-        <div>
-          <Icon name="calendar" />
-          <span><dt>Available Dates</dt><dd>{program.dates.join(" · ")}</dd></span>
-        </div>
-      )}
-    </dl>
-    <RegisterButton program={program} block />
+
+    <div class="program-fee">
+      <span class="program-fee__label"><Icon name="banknote" />Training Fee</span>
+      <span class="program-fee__value">{formatFee(program.fee)}</span>
+    </div>
+
+    {(program.duration || (program.dates && program.dates.length > 0)) && (
+      <dl class="program-meta">
+        {program.duration && (
+          <div>
+            <Icon name="clock" />
+            <span><dt>Duration</dt><dd>{program.duration}</dd></span>
+          </div>
+        )}
+        {program.dates && program.dates.length > 0 && (
+          <div>
+            <Icon name="calendar" />
+            <span><dt>Dates</dt><dd>{program.dates.join(" · ")}</dd></span>
+          </div>
+        )}
+      </dl>
+    )}
+
+    <RegisterButton program={program} label={program.ctaLabel || "Register Now"} size={featured ? "lg" : "md"} block={!featured} />
+    <p class="program-card__note">
+      <Icon name="info" />
+      Registration is subject to departmental confirmation and payment verification.
+    </p>
   </div>
 </article>

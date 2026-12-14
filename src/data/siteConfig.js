@@ -4,11 +4,15 @@
  * ============================================================================
  *
  *  • Text in [SQUARE BRACKETS] is a placeholder. Replace it with real details.
- *  • Anything marked `isPlaceholder: true` / `isSample: true` shows a visible
- *    "Sample" label on the website. Set it to `false` once the content is real.
+ *  • Empty strings ("") hide the related item (phone, WhatsApp, social links…).
  *  • Image paths starting with "/" point to files in the `public/` folder.
- *    Example: "/images/programs/cataract.jpg" → public/images/programs/cataract.jpg
- *  • After editing, run `npm run build` (or just push to GitHub if Netlify is
+ *    Example: "/images/programs/cataract-surgery-training.webp"
+ *             → public/images/programs/cataract-surgery-training.webp
+ *  • Photographs currently used are licensed stock images (see
+ *    src/data/imageCredits.js and IMAGE_CREDITS.md). They do NOT show the
+ *    department. Replace them with the department's own photos when available
+ *    and update the credits file accordingly.
+ *  • After editing, run `npm run build` (or push to GitHub if Netlify is
  *    connected) and the site will rebuild automatically.
  * ============================================================================
  */
@@ -17,7 +21,7 @@
  * 1. REGISTRATION LINKS
  * ------------------------------------------------------------------------- */
 
-// Main Google Form link. Replace REPLACE_WITH_FORM_ID with your real form link.
+// Google Form link. Replace REPLACE_WITH_FORM_ID with the real form link.
 // While it contains "REPLACE_WITH", Register buttons show a friendly
 // "registration opening soon" message instead of opening a broken page.
 const GOOGLE_FORM_URL =
@@ -25,12 +29,11 @@ const GOOGLE_FORM_URL =
 
 export const registration = {
   googleFormUrl: GOOGLE_FORM_URL,
-  // General registration URL used by every "Register Now" button that is not
-  // tied to a specific program. Usually the same as the Google Form.
+  // Used by every "Register" button that is not tied to a specific program.
   generalUrl: GOOGLE_FORM_URL,
   // Message shown when a registration link has not been configured yet.
   notConfiguredMessage:
-    "Online registration will open soon. Please contact the department for details in the meantime.",
+    "Online registration will open soon. Please contact the department by email for details in the meantime.",
 };
 
 /* ----------------------------------------------------------------------------
@@ -38,23 +41,30 @@ export const registration = {
  * ------------------------------------------------------------------------- */
 
 export const site = {
-  // Final public address of the website (no trailing slash). Used for SEO,
-  // the sitemap and social-media previews. Update after Netlify gives you a URL
-  // or after connecting your own domain.
+  // Final public address of the website (no trailing slash). Used for the
+  // canonical URL, sitemap, robots.txt and social previews. Update it after
+  // Netlify assigns a URL or after connecting a custom domain.
   url: "https://your-site-name.netlify.app",
 
-  departmentName: "Department of Ophthalmology", // ← replace with official name
-  shortName: "Ophthalmology Training", // ← short name shown next to the logo
-  institutionName: "[Hospital / Institution Name]",
+  name: "Ophthalmic Wet Lab", // website name
+  departmentName: "Department of Ophthalmology",
+  institutionName: "Nishtar Hospital, Multan",
+  city: "Multan",
+  region: "Punjab",
+  country: "Pakistan",
+  countryCode: "PK",
 
-  // Logo: put your file in public/images/ and update the path.
+  // Header / footer brand lines
+  shortName: "Ophthalmic Wet Lab",
+  brandSub: "Nishtar Hospital, Multan",
+
   logo: "/images/logo.svg",
-  logoAlt: "Department logo",
+  logoAlt: "Ophthalmic Wet Lab logo",
 
   // SEO
-  seoTitle: "Hands-On Ophthalmology Training Programs & Workshops",
+  seoTitle: "Ophthalmic Wet Lab | Department of Ophthalmology, Nishtar Hospital Multan",
   seoDescription:
-    "Structured, supervised, in-person practical training programs and wet-lab workshops in ophthalmic surgery. View programs, fees, dates and register online.",
+    "Explore ophthalmic surgical training and wetlab education at the Department of Ophthalmology, Nishtar Hospital, Multan.",
   ogImage: "/images/og-image.jpg", // 1200×630 image for social sharing
   locale: "en_PK",
   twitterHandle: "", // e.g. "@yourdepartment" (leave empty if none)
@@ -65,194 +75,222 @@ export const site = {
  * ------------------------------------------------------------------------- */
 
 export const hero = {
-  // Background image: replace with a real wet-lab / surgical training photo
-  // (landscape, at least 1920×1080, compressed JPG or WebP under ~300 KB).
-  backgroundImage: "/images/hero-placeholder.svg",
-  backgroundAlt: "Ophthalmic surgical training wet-lab with operating microscope",
-  eyebrow: "In-Person Training · Workshops · Wet-Lab",
-  // Heading reads "<departmentName> Training Programs"
-  subtitle: "Hands-On Practical Training for Clinical Excellence",
+  backgroundImage: "/images/hero-cataract-surgery.webp", // desktop (1920×1080)
+  backgroundImageMobile: "/images/hero-cataract-surgery-sm.webp", // portrait crop for phones
+  backgroundAlt:
+    "Ophthalmic surgeon at an operating microscope during cataract surgery, with a phacoemulsification system and monitor",
+  siteHeading: "Ophthalmic Wet Lab",
+  supportingHeading: ["Department of Ophthalmology", "Nishtar Hospital, Multan"],
+  headline: "Hands-On Ophthalmic Surgical Training",
   supportingText:
-    "Enhance your clinical knowledge and practical skills through structured, supervised, in-person training programs.",
-  ctaLabel: "Register Now",
-  secondaryCtaLabel: "View Programs",
+    "Evidence-based, competency-driven surgical training in a safe and supervised learning environment.",
+  ctaLabel: "Register for Cataract Training",
+  secondaryCtaLabel: "Explore Our Department",
+  secondaryCtaHref: "#about",
+  facts: [
+    { icon: "hand", text: "Hands-on wetlab practice" },
+    { icon: "shield", text: "Supervised training" },
+    { icon: "checkCircle", text: "Faculty feedback & assessment" },
+  ],
 };
 
 /* ----------------------------------------------------------------------------
- * 4. ABOUT THE DEPARTMENT
+ * 4. ABOUT THE DEPARTMENT (official text, do not add unsupported claims)
  * ------------------------------------------------------------------------- */
 
 export const about = {
   heading: "About the Department",
-  intro:
-    "[Write a short introduction to your department here: its history, its clinical services, and its role in training doctors. Two or three sentences work best.]",
-  body:
-    "Our training programs are held in person at the department. Every session is practical, supervised, and built around developing real clinical and surgical skills in a structured setting.",
-  image: "/images/about-placeholder.svg",
-  imageAlt: "Training facility at the department",
+  paragraphs: [
+    "The Department of Ophthalmology at Nishtar Hospital, Multan, provides comprehensive eye care across cornea, glaucoma, retina, neuro-ophthalmology, pediatric ophthalmology, and refractive surgery. It is also a training centre for ophthalmology residents, combining clinical service with structured teaching and research. Our wetlab and workshops give doctors hands-on, supervised practice in surgical skills, including phacoemulsification.",
+  ],
+  image: "/images/about-surgical-microscope.webp",
+  imageAlt: "An ophthalmic surgeon looking through a surgical microscope during eye surgery",
+  // Short highlights drawn directly from the official text above.
   highlights: [
+    { icon: "eye", title: "Comprehensive Eye Care", text: "Clinical services across the major ophthalmic subspecialties." },
+    { icon: "users", title: "Residency Training Centre", text: "Clinical service combined with structured teaching and research." },
+    { icon: "microscope", title: "Wetlab & Workshops", text: "Hands-on, supervised practice in surgical skills, including phacoemulsification." },
+  ],
+};
+
+/* ----------------------------------------------------------------------------
+ * 5. OUR AREAS OF EXPERTISE (departmental specialties, NOT paid programs)
+ * ------------------------------------------------------------------------- */
+
+export const expertise = {
+  heading: "Our Areas of Expertise",
+  intro: "The department's clinical work spans five core ophthalmic specialties.",
+  items: [
     {
-      icon: "target",
-      title: "Training Objectives",
-      text: "[Describe the main goals of your training programs, e.g. building safe, confident surgical technique through guided practice.]",
+      id: "cornea",
+      title: "Cornea",
+      text: "Assessment and management of conditions affecting the cornea, the clear front window of the eye.",
+      image: "/images/expertise/cornea.webp",
+      imageAlt: "Close-up of a human eye following corneal transplant surgery, showing fine sutures",
     },
     {
-      icon: "users",
-      title: "Experienced Faculty",
-      text: "[Describe your teaching faculty in general terms. Add names and qualifications only once confirmed.]",
+      id: "cataract",
+      title: "Cataract",
+      text: "Diagnosis and surgical care of cataract, the clouding of the eye's natural lens, and the focus of our wetlab training.",
+      image: "/images/expertise/cataract.webp",
+      imageAlt: "Close-up of a human eye with a cloudy lens caused by cataract",
     },
     {
-      icon: "hand",
-      title: "Hands-On Learning",
-      text: "Participants practise techniques themselves under direct supervision, not just observing.",
+      id: "glaucoma",
+      title: "Glaucoma",
+      text: "Detection, monitoring and management of glaucoma, a group of conditions that can damage the optic nerve.",
+      image: "/images/expertise/glaucoma.webp",
+      imageAlt: "An eye doctor examining a patient at a slit lamp",
     },
     {
-      icon: "building",
-      title: "Available Facilities",
-      text: "[List the facilities available, e.g. wet-lab stations, operating microscopes, simulation models.]",
+      id: "vitreoretina",
+      title: "Vitreoretina",
+      text: "Care for disorders of the retina and vitreous, the light-sensitive tissue and gel at the back of the eye.",
+      image: "/images/expertise/vitreoretina.webp",
+      imageAlt: "Wide-field photograph of the retina showing the optic disc and blood vessels",
+    },
+    {
+      id: "pediatric",
+      title: "Pediatric Ophthalmology",
+      text: "Eye care for infants and children, addressing conditions that affect visual development in early life.",
+      image: "/images/expertise/pediatric.webp",
+      imageAlt: "A phoropter, an instrument used to measure refraction during eye examinations",
     },
   ],
 };
 
 /* ----------------------------------------------------------------------------
- * 5. TRAINING PROGRAMS
+ * 6. HEAD OF DEPARTMENT'S WELCOME MESSAGE (official text, keep exact)
  * ----------------------------------------------------------------------------
- *  • fee: a number (e.g. 25000) or null to show "To be announced".
+ *  photo: leave "" unless an AUTHENTIC photograph of the Head of Department is
+ *  supplied by the department (e.g. "/images/hod.webp", portrait, ~600×750).
+ *  Never use a stock photo here.
+ * ------------------------------------------------------------------------- */
+
+export const hodMessage = {
+  heading: "Welcome to the Ophthalmic Wetlab",
+  subtitle: "Department of Ophthalmology, Nishtar Hospital, Multan",
+  paragraphs: [
+    "The Department of Ophthalmology is committed to evidence-based and competency-driven surgical training. Our wetlab is central to that mission, giving residents a safe and supervised environment to master ophthalmic surgery before they operate on patients. Safe surgery begins with deliberate practice and we will continue to invest in the facilities and mentorship that make it possible.",
+    "Each session includes faculty feedback, progressive assessment and objective evaluation of performance which shortens the learning curve and strengthens patient safety.",
+    "I encourage every trainee to treat each wetlab session with the seriousness of a real operation and to seek feedback openly.",
+  ],
+  name: "Professor Dr Muhammad Rashad Qamar Rao",
+  role: "Head of Department",
+  department: "Department of Ophthalmology",
+  institution: "Nishtar Hospital, Multan",
+  photo: "",
+};
+
+/* ----------------------------------------------------------------------------
+ * 7. TRAINING PROGRAM(S)
+ * ----------------------------------------------------------------------------
+ *  • fee: a number (e.g. 3000) or null to show "To be announced".
  *  • registrationUrl: optional program-specific form. Leave "" to use the
  *    general registration URL above.
- *  • isPlaceholder: true shows a "Sample details" label on the card.
+ *  • duration / dates: OPTIONAL. Only add them once officially confirmed.
  * ------------------------------------------------------------------------- */
 
 export const currency = "PKR";
+
+export const programsSection = {
+  heading: "Available Training Program",
+  intro: "In-person, hands-on surgical training held in the department's wetlab.",
+};
 
 export const programs = [
   {
     id: "cataract-surgery",
     title: "Cataract Surgery Training",
     description:
-      "Supervised practical training covering the core steps of cataract surgery, with guided practice on wet-lab models.",
-    duration: "2 days",
-    fee: 25000,
-    dates: ["Dates to be announced"],
-    image: "/images/programs/cataract-placeholder.svg",
-    imageAlt: "Cataract surgery training on a wet-lab model",
+      "Develop practical ophthalmic surgical skills through structured, supervised cataract surgery training in our wetlab environment.",
+    fee: 3000,
+    image: "/images/programs/cataract-surgery-training.webp",
+    imageAlt: "Surgeon viewing a magnified cataract procedure on the operating microscope's monitor",
     registrationUrl: "",
-    isPlaceholder: true,
-  },
-  {
-    id: "corneal-suturing",
-    title: "Corneal Suturing Techniques",
-    description:
-      "Hands-on sessions focused on corneal suturing principles, instrument handling and knot-tying under the microscope.",
-    duration: "1 day",
-    fee: 15000,
-    dates: ["Dates to be announced"],
-    image: "/images/programs/corneal-placeholder.svg",
-    imageAlt: "Corneal suturing practice under an operating microscope",
-    registrationUrl: "",
-    isPlaceholder: true,
-  },
-  {
-    id: "vitreoretinal-surgery",
-    title: "Vitreoretinal Surgery",
-    description:
-      "An introduction to vitreoretinal surgical techniques through structured demonstrations and supervised practice.",
-    duration: "2 days",
-    fee: 30000,
-    dates: ["Dates to be announced"],
-    image: "/images/programs/vitreoretinal-placeholder.svg",
-    imageAlt: "Vitreoretinal surgery training setup",
-    registrationUrl: "",
-    isPlaceholder: true,
-  },
-  {
-    id: "glaucoma-surgery",
-    title: "Glaucoma Surgery",
-    description:
-      "Practical training in commonly performed glaucoma procedures, emphasising technique and safe surgical steps.",
-    duration: "1 day",
-    fee: 20000,
-    dates: ["Dates to be announced"],
-    image: "/images/programs/glaucoma-placeholder.svg",
-    imageAlt: "Glaucoma surgery practical training",
-    registrationUrl: "",
-    isPlaceholder: true,
+    ctaLabel: "Register Now",
   },
 ];
 
 /* ----------------------------------------------------------------------------
- * 6. WHY CHOOSE OUR TRAINING
+ * 8. OUR TRAINING APPROACH (taken from the Head of Department's message)
  * ------------------------------------------------------------------------- */
 
 export const whyChoose = {
-  heading: "Why Choose Our Training",
-  intro:
-    "Practical, focused training designed around what participants actually need to do in clinical practice.",
+  heading: "Our Training Approach",
+  intro: "Evidence-based and competency-driven, so that trainees master surgical skills before operating on patients.",
   items: [
-    { icon: "hand", title: "Hands-On Practical Experience", text: "Most of the time is spent practising techniques yourself, not watching." },
-    { icon: "shield", title: "Supervised Training", text: "Faculty guide and correct technique throughout each practical session." },
-    { icon: "layers", title: "Structured Learning", text: "Each program follows a clear, step-by-step sequence from fundamentals to practice." },
-    { icon: "users", title: "Experienced Instructors", text: "Training is led by clinicians from the department's teaching faculty." },
-    { icon: "target", title: "Practical Skill Development", text: "Sessions focus on skills that transfer directly into clinical work." },
-    { icon: "building", title: "Department-Based Facilities", text: "Training takes place in person, using the department's own facilities." },
+    { icon: "shield", title: "Safe & Supervised", text: "Practise ophthalmic surgery in a safe, supervised wetlab environment." },
+    { icon: "target", title: "Deliberate Practice", text: "Safe surgery begins with deliberate practice." },
+    { icon: "users", title: "Faculty Feedback", text: "Every session includes feedback from faculty." },
+    { icon: "layers", title: "Progressive Assessment", text: "Skills are assessed progressively as trainees advance." },
+    { icon: "checkCircle", title: "Objective Evaluation", text: "Performance is evaluated objectively to shorten the learning curve." },
+    { icon: "eye", title: "Patient Safety First", text: "Training is designed to strengthen patient safety." },
   ],
 };
 
 /* ----------------------------------------------------------------------------
- * 7. GALLERY (PHOTOS & VIDEOS)
+ * 9. GALLERY
  * ----------------------------------------------------------------------------
  *  Images: put files in public/images/gallery/ and list them here.
- *  Videos: either
- *    • a self-hosted MP4 in public/videos/  → { type: "video", src: "/videos/promo.mp4", poster: "..." }
- *    • a YouTube video                       → { type: "youtube", youtubeId: "VIDEO_ID", poster: "" }
- *  Keep self-hosted videos short and compressed (under ~20 MB). YouTube is
- *  usually better for longer videos.
+ *  Videos (optional):
+ *    • self-hosted MP4 in public/videos/ → { type: "video", src: "/videos/x.mp4", poster: "...", alt: "..." }
+ *    • YouTube                           → { type: "youtube", youtubeId: "VIDEO_ID", alt: "..." }
+ *  The layout looks best with 3, 6 or 9 images.
  * ------------------------------------------------------------------------- */
 
 export const gallery = {
   heading: "Gallery",
-  intro: "A look at our training facilities and sessions.",
+  intro: "Ophthalmic surgical training, microscopes and instruments.",
+  note:
+    "Representative photographs from licensed image libraries. They do not depict Nishtar Hospital, its staff or patients.",
   items: [
-    { type: "image", src: "/images/gallery/gallery-1.svg", alt: "Wet-lab training stations", caption: "Wet-lab training stations", isPlaceholder: true },
-    { type: "image", src: "/images/gallery/gallery-2.svg", alt: "Participant practising under an operating microscope", caption: "Practice under the microscope", isPlaceholder: true },
-    { type: "image", src: "/images/gallery/gallery-3.svg", alt: "Faculty supervising a practical session", caption: "Supervised practical session", isPlaceholder: true },
-    { type: "image", src: "/images/gallery/gallery-4.svg", alt: "Surgical instruments prepared for training", caption: "Instrument preparation", isPlaceholder: true },
-    { type: "image", src: "/images/gallery/gallery-5.svg", alt: "Group demonstration in the training room", caption: "Group demonstration", isPlaceholder: true },
-    { type: "image", src: "/images/gallery/gallery-6.svg", alt: "Department training facility", caption: "Training facility", isPlaceholder: true },
-    // Video placeholder: add a `src` (MP4) or change to type "youtube" with a youtubeId.
-    { type: "video", src: "", poster: "/images/gallery/video-poster-placeholder.svg", alt: "Promotional video of the training programs", caption: "Promotional video (coming soon)", isPlaceholder: true },
+    { type: "image", src: "/images/gallery/wetlab.webp", alt: "Doctors practising microsurgery on models in a surgical skills training lab", caption: "Wetlab skills practice" },
+    { type: "image", src: "/images/gallery/eyepieces.webp", alt: "Surgeon looking through the eyepieces of an ophthalmic operating microscope", caption: "Operating microscope" },
+    { type: "image", src: "/images/gallery/teaching.webp", alt: "Surgeons observing an eye procedure performed under a microscope", caption: "Learning at the microscope" },
+    { type: "image", src: "/images/gallery/instruments.webp", alt: "Sets of ophthalmic surgical instruments laid out in trays", caption: "Ophthalmic instruments" },
+    { type: "image", src: "/images/gallery/surgeon-microscope.webp", alt: "Eye surgeon operating under a surgical microscope", caption: "Microsurgical technique" },
+    { type: "image", src: "/images/gallery/instrument-prep.webp", alt: "Ophthalmic technician explaining surgical instruments to colleagues", caption: "Instrument preparation" },
+    { type: "image", src: "/images/gallery/team.webp", alt: "Surgical team working with an ophthalmic microscope in theatre", caption: "Surgical team at work" },
+    { type: "image", src: "/images/gallery/microscope-setup.webp", alt: "Ophthalmologist adjusting an operating microscope before surgery", caption: "Microscope set-up" },
+    { type: "image", src: "/images/gallery/tray.webp", alt: "Surgeon and assistant with an instrument tray beside a surgical microscope", caption: "Supervised procedure" },
   ],
 };
 
 /* ----------------------------------------------------------------------------
- * 8. REGISTRATION PROCESS
+ * 10. REGISTRATION PROCESS
  * ------------------------------------------------------------------------- */
 
 export const registrationSteps = {
   heading: "How to Register",
-  intro: "Registration takes a few minutes. Follow these four steps.",
+  intro: "Registration for the Cataract Surgery Training takes five simple steps.",
   steps: [
-    { title: "Select your training program", text: "Browse the programs above and choose the one that fits your training needs." },
-    { title: "Complete the registration form", text: "Fill in the online registration form with your personal and professional details." },
-    { title: "Pay the registration fee", text: "Transfer the applicable fee using one of the payment methods listed below." },
-    { title: "Receive confirmation", text: "The department will verify your payment and confirm your place by phone or email." },
+    { title: "Explore the program", text: "Review the Cataract Surgery Training program and its fee." },
+    { title: "Click Register Now", text: "Use any Register button on this website to open the registration form." },
+    { title: "Complete the form", text: "Fill in the registration form with your personal and professional details." },
+    { title: "Pay the training fee", text: "Follow the department's fee payment instructions." },
+    { title: "Await confirmation", text: "Wait for registration confirmation from the department." },
   ],
   note:
-    "Registration is subject to payment verification and confirmation by the department. Seats may be limited.",
+    "Registration is subject to departmental confirmation and payment verification.",
+  inPersonNote:
+    "All training takes place in person in the department's wetlab. This website does not conduct online training.",
 };
 
 /* ----------------------------------------------------------------------------
- * 9. FEES & PAYMENT
+ * 11. FEES & PAYMENT DETAILS
  * ----------------------------------------------------------------------------
- *  NEVER put passwords, PINs or card numbers here. Only share the details a
- *  payer needs to send money (account title, account number / IBAN).
+ *  The Fees & Payment section stays HIDDEN while isPlaceholder is true, so no
+ *  placeholder bank details are ever shown. Enter the official account details
+ *  and set isPlaceholder to false to display the section.
+ *  NEVER put passwords, PINs or card numbers here.
  * ------------------------------------------------------------------------- */
 
 export const payment = {
   heading: "Fees & Payment",
   intro:
-    "Fees are listed per program. Pay by bank transfer or mobile wallet, then submit your payment proof as instructed.",
-  isPlaceholder: true, // set to false once real account details are entered
+    "Pay the training fee using the official account details below, then submit your payment proof as instructed.",
+  isPlaceholder: true,
   methods: [
     {
       icon: "bank",
@@ -265,80 +303,72 @@ export const payment = {
         { label: "Branch", value: "[Branch Name / Code]" },
       ],
     },
-    {
-      icon: "wallet",
-      title: "JazzCash / Easypaisa",
-      details: [
-        { label: "Service", value: "[JazzCash / Easypaisa]" },
-        { label: "Account Title", value: "[Account Title]" },
-        { label: "Mobile Account No.", value: "[03XX-XXXXXXX]" },
-      ],
-    },
   ],
   referenceInstructions:
     "Use your full name and the program name as the payment reference (for example: “Ali Khan – Cataract Surgery Training”).",
   verificationInstructions:
-    "After paying, upload or send a screenshot of the payment receipt as instructed in the registration form, or via WhatsApp/email. Your registration is confirmed only after the department verifies the payment.",
+    "After paying, submit the payment receipt as instructed in the registration form or by email. Your registration is confirmed only after the department verifies the payment.",
   safetyNote:
     "The department will never ask for your card number, PIN, OTP or online banking password.",
 };
 
 /* ----------------------------------------------------------------------------
- * 10. TESTIMONIALS
+ * 12. TESTIMONIALS
  * ----------------------------------------------------------------------------
- *  isSample: true shows a "Sample testimonial" label. Replace with genuine,
- *  permission-granted feedback from real participants before launch.
- *  photo: optional, e.g. "/images/testimonials/name.jpg" (square, ~200×200).
+ *  The Head of Department's remarks are shown first as an official message.
+ *  Add GENUINE, permission-granted trainee feedback to `items` only.
+ *  photo: optional, e.g. "/images/testimonials/name.webp" (square, ~200×200).
+ *  While `items` is empty, a tasteful placeholder card is shown instead.
  * ------------------------------------------------------------------------- */
 
 export const testimonials = {
-  heading: "What Participants Say",
-  intro: "Feedback from doctors who have attended our training programs.",
+  heading: "What Our Trainees Say",
+  intro: "Remarks from the Head of Department and feedback from trainees who have trained in our wetlab.",
+  hodRemarks: {
+    label: "Official Welcome Message",
+    text: "I encourage every trainee to treat each wetlab session with the seriousness of a real operation and to seek feedback openly.",
+  },
+  placeholderText:
+    "Trainee feedback will be published here once received from participants of the Cataract Surgery Training.",
   items: [
-    {
-      name: "[Participant Name]",
-      affiliation: "[Institution / City]",
-      text: "[Sample testimonial: replace with genuine participant feedback. For example, what they found most useful about the hands-on sessions.]",
-      photo: "",
-      isSample: true,
-    },
-    {
-      name: "[Participant Name]",
-      affiliation: "[Institution / Country]",
-      text: "[Sample testimonial: replace with genuine participant feedback about the supervision, structure, or facilities.]",
-      photo: "",
-      isSample: true,
-    },
-    {
-      name: "[Participant Name]",
-      affiliation: "[Institution / City]",
-      text: "[Sample testimonial: replace with genuine participant feedback describing how the training helped their clinical practice.]",
-      photo: "",
-      isSample: true,
-    },
+    // { name: "Dr Full Name", affiliation: "Institution, City", text: "Genuine feedback…", photo: "" },
   ],
 };
 
 /* ----------------------------------------------------------------------------
- * 11. CONTACT
+ * 13. CONTACT, TIMINGS & LOCATION
  * ----------------------------------------------------------------------------
- *  whatsappNumber: international format, digits only, no "+" or spaces,
- *    e.g. "923001234567". Leave "" until confirmed.
- *  mapEmbedUrl: Google Maps → Share → Embed a map → copy the src="..." URL.
- *  mapLink: Google Maps → Share → Copy link.
+ *  phone / whatsappNumber: leave "" until a verified number is confirmed.
+ *    whatsappNumber uses international format, digits only, e.g. "923001234567".
+ *  mapLink: the official Google Maps link (opens in a new tab).
+ *  mapEmbedUrl: keyless Google Maps embed built from the place named by the
+ *    official link above. To change it: Google Maps → Share → Embed a map →
+ *    copy the src="…" URL.
  * ------------------------------------------------------------------------- */
 
 export const contact = {
-  heading: "Contact Us",
-  intro: "Questions about a program, dates or registration? Get in touch with the department.",
-  address: "[Street Address, City, Province, Country]",
-  phone: "", // e.g. "+92 300 1234567"
-  email: "", // e.g. "training@yourhospital.org"
-  whatsappNumber: "", // e.g. "923001234567"
-  whatsappMessage: "Hello, I would like to know more about your training programs.",
-  officeHours: "[e.g. Monday – Friday, 9:00 AM – 3:00 PM]",
-  mapEmbedUrl: "",
-  mapLink: "",
+  heading: "Contact & Timings",
+  intro: "Questions about the training program or registration? Contact the department.",
+  email: "principal.nmc@nmu.edu.pk",
+  phone: "",
+  whatsappNumber: "",
+  whatsappMessage: "Hello, I would like to know more about the Cataract Surgery Training.",
+  // Location label as given by the official Google Maps link
+  locationName: "Ophthalmology Department (Ward 15)",
+  locationLines: ["Nishtar Hospital, Gillani Colony", "Multan, Punjab, Pakistan"],
+  mapLink: "https://maps.app.goo.gl/Dow1kPFoeJSWFVhD7?g_st=aw",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sOphthalmology+Department+Ward+15,+Nishtar+Hospital,+Ward+No.+13+14+15,+Gillani+Colony,+Multan",
+  // Department timings. Days not listed (Sunday) are shown as closed.
+  openingHours: [
+    { day: "Monday", short: "Mon", schemaDay: "Monday", open: "08:00", close: "15:00", label: "8:00 AM – 3:00 PM" },
+    { day: "Tuesday", short: "Tue", schemaDay: "Tuesday", open: "08:00", close: "15:00", label: "8:00 AM – 3:00 PM" },
+    { day: "Wednesday", short: "Wed", schemaDay: "Wednesday", open: "08:00", close: "15:00", label: "8:00 AM – 3:00 PM" },
+    { day: "Thursday", short: "Thu", schemaDay: "Thursday", open: "08:00", close: "15:00", label: "8:00 AM – 3:00 PM" },
+    { day: "Friday", short: "Fri", schemaDay: "Friday", open: "08:00", close: "13:00", label: "8:00 AM – 1:00 PM" },
+    { day: "Saturday", short: "Sat", schemaDay: "Saturday", open: "08:00", close: "15:00", label: "8:00 AM – 3:00 PM" },
+  ],
+  hoursSummary: "Mon–Thu & Sat: 8:00 AM – 3:00 PM · Fri: 8:00 AM – 1:00 PM",
 };
 
 /* Social links: leave "" to hide an icon. */
@@ -351,15 +381,16 @@ export const social = {
 };
 
 /* ----------------------------------------------------------------------------
- * 12. NAVIGATION (usually no need to edit)
+ * 14. NAVIGATION (usually no need to edit)
  * ------------------------------------------------------------------------- */
 
 export const navigation = [
   { label: "Home", href: "/#top" },
   { label: "About", href: "/#about" },
-  { label: "Training Programs", href: "/#programs" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "Welcome", href: "/#welcome" },
+  { label: "Training", href: "/#programs" },
   { label: "Gallery", href: "/#gallery" },
-  { label: "Testimonials", href: "/#testimonials" },
   { label: "Contact", href: "/#contact" },
 ];
 

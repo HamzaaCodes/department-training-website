@@ -1,34 +1,19 @@
 ---
-import Icon from "./Icon.astro";
 import ProgramCard from "./ProgramCard.astro";
-import { programs } from "../data/siteConfig.js";
-const hasPlaceholders = programs.some((p) => p.isPlaceholder);
+import { programs, programsSection } from "../data/siteConfig.js";
+const single = programs.length === 1;
 ---
 
-<section class="section section--gray" id="programs" aria-labelledby="programs-title">
+<section class="section" id="programs" aria-labelledby="programs-title">
   <div class="container">
     <div class="section-head section-head--center reveal">
-      <p class="eyebrow">Training Programs</p>
-      <h2 class="section-title" id="programs-title">Our Training Programs</h2>
-      <p class="section-lead">
-        Practical, in-person programs held at the department. Choose a program and register online.
-      </p>
+      <p class="eyebrow">Training</p>
+      <h2 class="section-title" id="programs-title">{programsSection.heading}</h2>
+      <p class="section-lead">{programsSection.intro}</p>
     </div>
 
-    <div class="programs-grid">
-      {programs.map((program, i) => <ProgramCard program={program} index={i} />)}
+    <div class:list={["programs-grid", { "programs-grid--single": single }]}>
+      {programs.map((program, i) => <ProgramCard program={program} index={i} featured={single} />)}
     </div>
-
-    {
-      hasPlaceholders && (
-        <div class="notice programs-note">
-          <Icon name="info" />
-          <p>
-            Programs marked <strong>“Sample details”</strong> show example content. Titles, fees, durations and dates
-            are not yet confirmed and will be updated by the department.
-          </p>
-        </div>
-      )
-    }
   </div>
 </section>

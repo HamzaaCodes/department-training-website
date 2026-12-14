@@ -1,38 +1,47 @@
 ---
 import Icon from "./Icon.astro";
 import RegisterButton from "./RegisterButton.astro";
-import { site, hero } from "../data/siteConfig.js";
-const isPlaceholderImage = hero.backgroundImage.includes("placeholder");
+import { hero, programs } from "../data/siteConfig.js";
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <img
-    class="hero__bg"
-    src={hero.backgroundImage}
-    alt={hero.backgroundAlt}
-    width="1920"
-    height="1080"
-    fetchpriority="high"
-    decoding="async"
-  />
+  <picture>
+    {hero.backgroundImageMobile && (
+      <source media="(max-width: 700px)" srcset={hero.backgroundImageMobile} width="900" height="1100" />
+    )}
+    <img
+      class="hero__bg"
+      src={hero.backgroundImage}
+      alt={hero.backgroundAlt}
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
   <div class="hero__overlay" aria-hidden="true"></div>
 
   <div class="container">
     <div class="hero__content">
-      <p class="hero__eyebrow">{hero.eyebrow}</p>
-      <h1 class="hero__title" id="hero-title">{site.departmentName} Training Programs</h1>
-      <p class="hero__subtitle">{hero.subtitle}</p>
+      <p class="hero__brand">
+        <Icon name="eye" />
+        {hero.siteHeading}
+      </p>
+      <p class="hero__dept">
+        {hero.supportingHeading.map((line) => <span>{line}</span>)}
+      </p>
+      <h1 class="hero__title" id="hero-title">{hero.headline}</h1>
       <p class="hero__text">{hero.supportingText}</p>
       <div class="hero__actions">
-        <RegisterButton size="lg" label={hero.ctaLabel} />
-        <a href="#programs" class="btn btn--lg btn--ghost-light">{hero.secondaryCtaLabel}</a>
+        <RegisterButton size="lg" label={hero.ctaLabel} program={programs[0]} announceProgram={false} />
+        <a href={hero.secondaryCtaHref} class="btn btn--lg btn--ghost-light">{hero.secondaryCtaLabel}</a>
       </div>
       <ul class="hero__facts">
-        <li><Icon name="hand" />Hands-on practice</li>
-        <li><Icon name="shield" />Supervised sessions</li>
-        <li><Icon name="building" />In-person at the department</li>
+        {hero.facts.map((f) => <li><Icon name={f.icon} />{f.text}</li>)}
       </ul>
     </div>
   </div>
-  {isPlaceholderImage && <p class="hero__placeholder-note">Placeholder background image</p>}
+  <a href="#about" class="hero__scroll" aria-label="Scroll to About the Department">
+    <span aria-hidden="true"></span>
+  </a>
 </section>

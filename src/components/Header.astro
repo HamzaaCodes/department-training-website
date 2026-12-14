@@ -7,12 +7,12 @@ interface Props {
   solid?: boolean;
 }
 const { solid = false } = Astro.props;
-const sub = isPlaceholderValue(site.institutionName) ? "Training & Workshops" : site.institutionName;
+const sub = site.brandSub || (isPlaceholderValue(site.institutionName) ? "" : site.institutionName);
 ---
 
 <header class:list={["site-header", { "site-header--solid": solid }]} data-header>
   <div class="container site-header__inner">
-    <a href="/#top" class="brand" aria-label={`${site.departmentName}, home`}>
+    <a href="/#top" class="brand" aria-label={`${site.name}, home`}>
       <img class="brand__logo" src={site.logo} alt="" width="48" height="48" />
       <span class="brand__text">
         <span class="brand__name">{site.shortName}</span>
@@ -44,7 +44,7 @@ const sub = isPlaceholderValue(site.institutionName) ? "Training & Workshops" : 
           ))
         }
       </ul>
-      <RegisterButton size="sm" />
+      <RegisterButton size="sm" label="Register" />
     </nav>
   </div>
 </header>

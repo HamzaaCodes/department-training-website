@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/siteConfig.js";
+import { imageCredits } from "../data/imageCredits.js";
+---
+
+<BaseLayout
+  title="Image Credits"
+  description={`Sources and licences of the photographs used on the ${site.name} website.`}
+  solidHeader
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Image Credits</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        The photographs on this website are representative images from Wikimedia Commons, used under the licences
+        listed below. They <strong>do not depict</strong> {site.institutionName}, the {site.departmentName}, its
+        faculty, staff, trainees or patients. All images were resized and converted to WebP for faster loading.
+      </p>
+      <ul class="credits-list">
+        {
+          imageCredits.map((c) => (
+            <li>
+              <img src={c.file} alt="" width="160" height="107" loading="lazy" decoding="async" />
+              <div>
+                <strong>{c.title}</strong>
+                <span>Used for: {c.usedFor}</span>
+                <span>Author: {c.author}</span>
+                <span>
+                  Licence:{" "}
+                  {c.licenseUrl ? (
+                    <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license">{c.license}</a>
+                  ) : (
+                    c.license
+                  )}
+                </span>
+                <a href={c.source} target="_blank" rel="noopener noreferrer">Source on Wikimedia Commons</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/">← Back to home</a></p>
+    </div>
+  </section>
+</BaseLayout>

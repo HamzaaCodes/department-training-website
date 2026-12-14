@@ -14,12 +14,15 @@ interface Props {
   class?: string;
   size?: "sm" | "md" | "lg";
   block?: boolean;
+  /** Append the program title to the accessible label (off when the label already names it). */
+  announceProgram?: boolean;
 }
 
-const { program, label = "Register Now", class: className = "", size = "md", block = false } = Astro.props;
+const { program, label = "Register Now", class: className = "", size = "md", block = false, announceProgram = true } = Astro.props;
 const url = getRegistrationUrl(program);
 const classes = ["btn", size !== "md" && `btn--${size}`, block && "btn--block", className].filter(Boolean).join(" ");
-const accessibleLabel = program?.title ? `${label}: ${program.title} (opens in a new tab)` : `${label} (opens in a new tab)`;
+const named = announceProgram && program?.title;
+const accessibleLabel = named ? `${label}: ${program?.title} (opens in a new tab)` : `${label} (opens in a new tab)`;
 ---
 
 {
@@ -33,7 +36,7 @@ const accessibleLabel = program?.title ? `${label}: ${program.title} (opens in a
       href="#contact"
       class={classes}
       data-pending={registration.notConfiguredMessage}
-      aria-label={program?.title ? `${label}: ${program.title}` : label}
+      aria-label={named ? `${label}: ${program?.title}` : label}
     >
       {label}
       <Icon name="arrowRight" />

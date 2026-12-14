@@ -1,12 +1,10 @@
 ---
 import Icon from "./Icon.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { site, contact, navigation, isPlaceholderValue } from "../data/siteConfig.js";
+import { site, contact, navigation, payment, isPlaceholderValue, isConfiguredUrl } from "../data/siteConfig.js";
 
 const year = new Date().getFullYear();
-const owner = isPlaceholderValue(site.institutionName)
-  ? site.departmentName
-  : `${site.departmentName}, ${site.institutionName}`;
+const owner = `${site.departmentName}, ${site.institutionName}`;
 ---
 
 <footer class="site-footer">
@@ -16,11 +14,11 @@ const owner = isPlaceholderValue(site.institutionName)
         <a href="/#top" class="brand">
           <img class="brand__logo" src={site.logo} alt="" width="48" height="48" loading="lazy" />
           <span class="brand__text">
-            <span class="brand__name">{site.departmentName}</span>
-            <span class="brand__sub">{isPlaceholderValue(site.institutionName) ? "Training & Workshops" : site.institutionName}</span>
+            <span class="brand__name">{site.name}</span>
+            <span class="brand__sub">{site.departmentName}</span>
           </span>
         </a>
-        <p>Hands-on, supervised, in-person training programs and workshops held at the department.</p>
+        <p>Hands-on, supervised ophthalmic surgical training at the {site.departmentName}, {site.institutionName}.</p>
         <SocialLinks class="footer-social" />
       </div>
 
@@ -28,29 +26,41 @@ const owner = isPlaceholderValue(site.institutionName)
         <h2 class="footer-title">Quick Links</h2>
         <ul class="footer-links">
           {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href="/#fees">Fees &amp; Payment</a></li>
+          <li><a href="/#register">How to Register</a></li>
+          {!payment.isPlaceholder && <li><a href="/#fees">Fees &amp; Payment</a></li>}
           <li><a href="/privacy/">Privacy Notice</a></li>
+          <li><a href="/credits/">Image Credits</a></li>
         </ul>
       </nav>
 
       <div>
         <h2 class="footer-title">Contact</h2>
         <ul class="footer-contact">
-          <li><Icon name="mapPin" /><span>{contact.address}</span></li>
-          {!isPlaceholderValue(contact.phone) && (
-            <li><Icon name="phone" /><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>
-          )}
+          <li>
+            <Icon name="mapPin" />
+            {isConfiguredUrl(contact.mapLink) ? (
+              <a href={contact.mapLink} target="_blank" rel="noopener noreferrer">
+                {contact.locationName}, {site.institutionName}
+                <span class="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            ) : (
+              <span>{contact.locationName}, {site.institutionName}</span>
+            )}
+          </li>
           {!isPlaceholderValue(contact.email) && (
             <li><Icon name="mail" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           )}
-          <li><Icon name="clock" /><span>{contact.officeHours}</span></li>
+          {!isPlaceholderValue(contact.phone) && (
+            <li><Icon name="phone" /><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a></li>
+          )}
+          <li><Icon name="clock" /><span>{contact.hoursSummary}</span></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <p>&copy; {year} {owner}. All rights reserved.</p>
-      <p><a href="/privacy/">Privacy Notice</a></p>
+      <p>Photographs are representative stock images and do not depict the department. <a href="/credits/">Image credits</a></p>
     </div>
   </div>
 </footer>

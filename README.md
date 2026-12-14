@@ -1,6 +1,6 @@
-# Department Training & Registration Website
+# Ophthalmic Wet Lab: Department of Ophthalmology, Nishtar Hospital, Multan
 
-A static, mobile-first marketing and registration website for a medical department's **in-person** training programs and workshops. Built with [Astro](https://astro.build), plain CSS and a small amount of vanilla JavaScript, and ready for Netlify.
+A static, mobile-first information and registration website for the department's **in-person** wetlab surgical training (currently: Cataract Surgery Training, PKR 3,000). Built with [Astro](https://astro.build), plain CSS and a small amount of vanilla JavaScript, and ready for Netlify.
 
 - No backend, no database, no login, no serverless functions.
 - Registration goes through an **external Google Form**.
@@ -50,24 +50,27 @@ Open **`src/data/siteConfig.js`**. It is organised into numbered sections with c
 
 | What | Where in `siteConfig.js` |
 | --- | --- |
-| Department / institution name, site URL, SEO text | `site` |
+| Website name, department, institution, site URL, SEO text | `site` |
 | Google Form / registration links | `registration` (top of file) |
-| Hero text and background image | `hero` |
-| About section | `about` |
-| Training programs (title, description, duration, fee, dates, image, form link) | `programs` |
+| Hero text and background images | `hero` |
+| About the Department (official text) | `about` |
+| Our Areas of Expertise (5 specialties, no fees) | `expertise` |
+| Head of Department's welcome message (official text, optional authentic photo) | `hodMessage` |
+| Training program(s): title, description, fee, image, form link | `programsSection`, `programs` |
 | Currency | `currency` (default `"PKR"`) |
-| Why Choose Us items | `whyChoose` |
+| Our Training Approach items | `whyChoose` |
 | Gallery photos & videos | `gallery` |
 | Registration steps | `registrationSteps` |
-| Bank / JazzCash / Easypaisa details | `payment` |
-| Testimonials | `testimonials` |
-| Address, phone, email, WhatsApp, map | `contact` |
+| Payment account details (section hidden while `isPlaceholder: true`) | `payment` |
+| Testimonials (HOD remarks + genuine trainee feedback) | `testimonials` |
+| Email, phone, WhatsApp, location, Google Maps, department timings | `contact` |
 | Social media links | `social` |
+| Photo credits / licences (shown on `/credits/`) | `src/data/imageCredits.js` + `IMAGE_CREDITS.md` |
 
 **Placeholder rules**
 
 - Text in `[square brackets]` is a placeholder.
-- `isPlaceholder: true` (programs, gallery, payment) and `isSample: true` (testimonials) show a visible **"Sample"** label on the site. Change them to `false` once the content is real.
+- Empty strings (`""`) hide an item (phone, WhatsApp, social links). The Fees & Payment section stays hidden until `payment.isPlaceholder` is set to `false` with real account details.
 - Empty phone, email, WhatsApp, map and social values are hidden automatically or shown as "to be added". The site never shows a broken link.
 
 ### 3.1 Registration URL (Google Form)
@@ -107,7 +110,7 @@ Add or remove programs by adding or removing entries. The fee table updates itse
 
 ### 3.3 Payment details
 
-Fill in the `payment.methods[].details` values (bank name, account title, account number / IBAN, JazzCash / Easypaisa number), then set `payment.isPlaceholder: false` to remove the warning banner.
+Fill in the `payment.methods[].details` values (bank name, account title, account number / IBAN, JazzCash / Easypaisa number), then set `payment.isPlaceholder: false` to show the Fees & Payment section on the website.
 **Never** enter passwords, PINs, OTPs or card numbers.
 
 ### 3.4 Contact, WhatsApp & map

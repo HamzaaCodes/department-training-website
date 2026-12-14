@@ -1,0 +1,30 @@
+---
+import { expertise } from "../data/siteConfig.js";
+---
+
+<section class="section section--gray" id="expertise" aria-labelledby="expertise-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Specialties</p>
+      <h2 class="section-title" id="expertise-title">{expertise.heading}</h2>
+      <p class="section-lead">{expertise.intro}</p>
+    </div>
+
+    <ul class="expertise-grid">
+      {
+        expertise.items.map((item, i) => (
+          <li class="expertise-card reveal" style={`--reveal-delay: ${i * 80}ms`}>
+            <div class="expertise-card__media">
+              <img src={item.image} alt={item.imageAlt} width="720" height="540" loading="lazy" decoding="async" />
+              <span class="expertise-card__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div class="expertise-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

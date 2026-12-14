@@ -1,9 +1,16 @@
 ---
+/**
+ * "What Our Trainees Say".
+ * 1st card: the Head of Department's remarks, labelled as an official message
+ *           (never presented as a trainee review).
+ * Then:     genuine trainee testimonials from siteConfig, or a placeholder
+ *           card inviting feedback while none have been added.
+ */
 import Icon from "./Icon.astro";
-import { testimonials } from "../data/siteConfig.js";
+import { testimonials, hodMessage } from "../data/siteConfig.js";
 
 function initials(name: string) {
-  const clean = name.replace(/[\[\]]/g, "").trim();
+  const clean = name.replace(/^(prof(essor)?\.?|dr\.?)\s+/gi, "").trim();
   if (!clean) return "?";
   return clean
     .split(/\s+/)
@@ -11,7 +18,7 @@ function initials(name: string) {
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
 }
-const hasSamples = testimonials.items.some((t) => t.isSample);
+const items = testimonials.items as { name: string; affiliation?: string; text: string; photo?: string }[];
 ---
 
 <section class="section section--gray" id="testimonials" aria-labelledby="testimonials-title">
@@ -22,22 +29,33 @@ const hasSamples = testimonials.items.some((t) => t.isSample);
       <p class="section-lead">{testimonials.intro}</p>
     </div>
 
-    <div class="testimonials-grid">
+    <div class:list={["testimonials-grid", { "testimonials-grid--two": items.length === 0 }]}>
+      <figure class="testimonial testimonial--official reveal">
+        <span class="testimonial__label">{testimonials.hodRemarks.label}</span>
+        <Icon name="quote" class="testimonial__quote-mark" />
+        <blockquote>
+          <p>{testimonials.hodRemarks.text}</p>
+        </blockquote>
+        <figcaption>
+          <span class="testimonial__avatar" aria-hidden="true"><Icon name="eye" /></span>
+          <span>
+            <cite class="testimonial__name">{hodMessage.name}</cite>
+            <span class="testimonial__aff">{hodMessage.role}, {hodMessage.department}</span>
+          </span>
+        </figcaption>
+        <a class="testimonial__more" href="#welcome">Read the full welcome message</a>
+      </figure>
+
       {
-        testimonials.items.map((t, i) => (
-          <figure class="testimonial reveal" style={`--reveal-delay: ${i * 100}ms`}>
-            {t.isSample && <span class="badge-sample testimonial__badge">Sample testimonial</span>}
+        items.map((t, i) => (
+          <figure class="testimonial reveal" style={`--reveal-delay: ${(i + 1) * 100}ms`}>
             <Icon name="quote" class="testimonial__quote-mark" />
             <blockquote>
               <p>{t.text}</p>
             </blockquote>
             <figcaption>
               <span class="testimonial__avatar" aria-hidden="true">
-                {t.photo ? (
-                  <img src={t.photo} alt="" width="48" height="48" loading="lazy" decoding="async" />
-                ) : (
-                  initials(t.name)
-                )}
+                {t.photo ? <img src={t.photo} alt="" width="48" height="48" loading="lazy" decoding="async" /> : initials(t.name)}
               </span>
               <span>
                 <cite class="testimonial__name">{t.name}</cite>
@@ -47,15 +65,16 @@ const hasSamples = testimonials.items.some((t) => t.isSample);
           </figure>
         ))
       }
-    </div>
 
-    {
-      hasSamples && (
-        <div class="notice programs-note">
-          <Icon name="info" />
-          <p>Testimonials marked “Sample” are placeholders, not genuine reviews. They will be replaced with real participant feedback.</p>
-        </div>
-      )
-    }
+      {
+        items.length === 0 && (
+          <div class="testimonial testimonial--placeholder reveal" style="--reveal-delay: 100ms">
+            <span class="testimonial--placeholder__icon" aria-hidden="true"><Icon name="users" /></span>
+            <h3>Trainee feedback coming soon</h3>
+            <p>{testimonials.placeholderText}</p>
+          </div>
+        )
+      }
+    </div>
   </div>
 </section>

@@ -2,9 +2,17 @@
 import Icon from "./Icon.astro";
 import { gallery } from "../data/siteConfig.js";
 
-const images = gallery.items.filter((i) => i.type === "image");
-const videos = gallery.items.filter((i) => i.type === "video" || i.type === "youtube");
-const hasPlaceholders = gallery.items.some((i) => i.isPlaceholder);
+interface GalleryItem {
+  type: "image" | "video" | "youtube";
+  src?: string;
+  alt: string;
+  caption?: string;
+  poster?: string;
+  youtubeId?: string;
+}
+const allItems = gallery.items as GalleryItem[];
+const images = allItems.filter((i) => i.type === "image");
+const videos = allItems.filter((i) => i.type === "video" || i.type === "youtube");
 ---
 
 <section class="section" id="gallery" aria-labelledby="gallery-title">
@@ -29,7 +37,7 @@ const hasPlaceholders = gallery.items.some((i) => i.isPlaceholder);
                 data-caption={item.caption || ""}
                 aria-label={`View larger image: ${item.alt}`}
               >
-                <img src={item.src} alt={item.alt} width="800" height="800" loading="lazy" decoding="async" />
+                <img src={item.src} alt={item.alt} width="1400" height="933" loading="lazy" decoding="async" />
                 <span class="gallery-item__zoom" aria-hidden="true"><Icon name="zoom" /></span>
                 {item.caption && <span class="gallery-item__caption">{item.caption}</span>}
               </button>
@@ -83,11 +91,11 @@ const hasPlaceholders = gallery.items.some((i) => i.isPlaceholder);
     }
 
     {
-      hasPlaceholders && (
-        <div class="notice programs-note">
+      gallery.note && (
+        <p class="gallery-note">
           <Icon name="info" />
-          <p>Gallery images and video shown here are placeholders and will be replaced with photographs from the department.</p>
-        </div>
+          <span>{gallery.note} <a href="/credits/">Image credits</a></span>
+        </p>
       )
     }
   </div>

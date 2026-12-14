@@ -1,0 +1,49 @@
+---
+/**
+ * Head of Department's welcome message.
+ * A photograph is shown ONLY if hodMessage.photo points to an authentic photo
+ * supplied by the department; otherwise an emblem is shown instead.
+ */
+import Icon from "./Icon.astro";
+import { hodMessage } from "../data/siteConfig.js";
+const hasPhoto = Boolean(hodMessage.photo);
+---
+
+<section class="section welcome" id="welcome" aria-labelledby="welcome-title">
+  <div class="container">
+    <div class="welcome__head reveal">
+      <p class="eyebrow">Message from the Head of Department</p>
+      <h2 class="section-title" id="welcome-title">{hodMessage.heading}</h2>
+      <p class="welcome__subtitle">{hodMessage.subtitle}</p>
+    </div>
+
+    <figure class="welcome__card reveal">
+      <div class="welcome__aside">
+        {hasPhoto ? (
+          <img
+            class="welcome__photo"
+            src={hodMessage.photo}
+            alt={`${hodMessage.name}, ${hodMessage.role}`}
+            width="600"
+            height="750"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span class="welcome__emblem" aria-hidden="true"><Icon name="eye" /></span>
+        )}
+        <figcaption class="welcome__sig">
+          <cite class="welcome__name">{hodMessage.name}</cite>
+          <span class="welcome__role">{hodMessage.role}</span>
+          <span>{hodMessage.department}</span>
+          <span>{hodMessage.institution}</span>
+        </figcaption>
+      </div>
+
+      <blockquote class="welcome__message">
+        <Icon name="quote" class="welcome__quote-mark" />
+        {hodMessage.paragraphs.map((p) => <p>{p}</p>)}
+      </blockquote>
+    </figure>
+  </div>
+</section>

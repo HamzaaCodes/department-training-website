@@ -1,7 +1,6 @@
 ---
 import Icon from "./Icon.astro";
 import SocialLinks from "./SocialLinks.astro";
-import RegisterButton from "./RegisterButton.astro";
 import { site, contact, getWhatsAppUrl, isPlaceholderValue, isConfiguredUrl } from "../data/siteConfig.js";
 
 const whatsappUrl = getWhatsAppUrl();
@@ -9,6 +8,12 @@ const phoneOk = !isPlaceholderValue(contact.phone);
 const emailOk = !isPlaceholderValue(contact.email);
 const mapEmbedOk = isConfiguredUrl(contact.mapEmbedUrl);
 const mapLinkOk = isConfiguredUrl(contact.mapLink);
+
+const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const schedule = WEEK.map((day) => {
+  const entry = contact.openingHours.find((h) => h.day === day);
+  return { day, label: entry ? entry.label : "Closed", open: Boolean(entry) };
+});
 ---
 
 <section class="section" id="contact" aria-labelledby="contact-title">
@@ -20,7 +25,7 @@ const mapLinkOk = isConfiguredUrl(contact.mapLink);
     </div>
 
     <div class="contact-layout">
-      <div class="reveal">
+      <div class="contact-info reveal">
         <ul class="contact-list">
           <li class="contact-item">
             <span class="contact-item__icon"><Icon name="building" /></span>
@@ -32,88 +37,100 @@ const mapLinkOk = isConfiguredUrl(contact.mapLink);
           <li class="contact-item">
             <span class="contact-item__icon"><Icon name="mapPin" /></span>
             <div>
-              <span class="contact-item__label">Address</span>
-              <span class="contact-item__value">
-                {contact.address}
-                {mapLinkOk && (
-                  <>
-                    <br />
-                    <a href={contact.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-                  </>
-                )}
-              </span>
+              <span class="contact-item__label">Location</span>
+              <address class="contact-item__value">
+                {contact.locationName}
+                {contact.locationLines.map((l) => <><br />{l}</>)}
+              </address>
             </div>
           </li>
-          <li class="contact-item">
-            <span class="contact-item__icon"><Icon name="phone" /></span>
-            <div>
-              <span class="contact-item__label">Phone</span>
-              <span class="contact-item__value">
-                {phoneOk ? (
+          {emailOk && (
+            <li class="contact-item">
+              <span class="contact-item__icon"><Icon name="mail" /></span>
+              <div>
+                <span class="contact-item__label">Official Email</span>
+                <span class="contact-item__value"><a href={`mailto:${contact.email}`}>{contact.email}</a></span>
+              </div>
+            </li>
+          )}
+          {phoneOk && (
+            <li class="contact-item">
+              <span class="contact-item__icon"><Icon name="phone" /></span>
+              <div>
+                <span class="contact-item__label">Phone</span>
+                <span class="contact-item__value">
                   <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
-                ) : (
-                  <span class="pending">[Phone number to be added]</span>
-                )}
-              </span>
-            </div>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon"><Icon name="mail" /></span>
-            <div>
-              <span class="contact-item__label">Email</span>
-              <span class="contact-item__value">
-                {emailOk ? (
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                ) : (
-                  <span class="pending">[Email address to be added]</span>
-                )}
-              </span>
-            </div>
-          </li>
-          <li class="contact-item">
-            <span class="contact-item__icon"><Icon name="clock" /></span>
-            <div>
-              <span class="contact-item__label">Office Hours</span>
-              <span class="contact-item__value">{contact.officeHours}</span>
-            </div>
-          </li>
+                </span>
+              </div>
+            </li>
+          )}
         </ul>
 
         <div class="contact-actions">
-          {whatsappUrl ? (
-            <a class="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)">
-              <Icon name="whatsapp" />
-              Chat on WhatsApp
-            </a>
-          ) : (
-            <a class="btn btn--whatsapp" href="#contact" data-pending="The department's WhatsApp number will be added soon.">
-              <Icon name="whatsapp" />
-              Chat on WhatsApp
+          {emailOk && (
+            <a class="btn" href={`mailto:${contact.email}`}>
+              <Icon name="mail" />
+              Email the Department
             </a>
           )}
-          <RegisterButton />
+          {mapLinkOk && (
+            <a class="btn btn--outline" href={contact.mapLink} target="_blank" rel="noopener noreferrer" aria-label="View location on Google Maps (opens in a new tab)">
+              <Icon name="mapPin" />
+              View Location
+            </a>
+          )}
+          {whatsappUrl && (
+            <a class="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)">
+              <Icon name="whatsapp" />
+              WhatsApp
+            </a>
+          )}
         </div>
 
         <SocialLinks class="contact-social" />
       </div>
 
-      <div class="map-box reveal" style="--reveal-delay: 120ms">
-        {mapEmbedOk ? (
-          <iframe
-            src={contact.mapEmbedUrl}
-            title={`Map showing the location of ${site.departmentName}`}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          />
-        ) : (
-          <div class="map-placeholder">
-            <Icon name="mapPin" />
-            <strong>Map placeholder</strong>
-            <p>The department's Google Maps location will appear here once it is added to the site configuration.</p>
-          </div>
-        )}
+      <div class="hours-card reveal" style="--reveal-delay: 100ms">
+        <div class="hours-card__head">
+          <Icon name="clock" />
+          <h3>Department Timings</h3>
+        </div>
+        <table class="hours-table">
+          <caption class="sr-only">Weekly department timings</caption>
+          <tbody>
+            {schedule.map((s) => (
+              <tr class:list={{ "is-closed": !s.open }} data-day={s.day}>
+                <th scope="row">{s.day}</th>
+                <td>{s.label}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    </div>
+
+    <div class="map-box reveal">
+      {mapEmbedOk ? (
+        <iframe
+          src={contact.mapEmbedUrl}
+          title={`Google Map showing the ${contact.locationName}, ${site.institutionName}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        />
+      ) : (
+        <div class="map-placeholder">
+          <Icon name="mapPin" />
+          <strong>Map unavailable</strong>
+          <p>Use the View Location button to open the department's location in Google Maps.</p>
+        </div>
+      )}
     </div>
   </div>
 </section>
+
+<script>
+  // Highlight today's row in the timings table (Pakistan time).
+  const today = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "Asia/Karachi" }).format(new Date());
+  document.querySelector(`.hours-table tr[data-day="${today}"]`)?.classList.add("is-today");
+</script>
