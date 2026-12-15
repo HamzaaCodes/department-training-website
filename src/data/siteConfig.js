@@ -18,22 +18,22 @@
  */
 
 /* ----------------------------------------------------------------------------
- * 1. REGISTRATION LINKS
+ * 1. WORKSHOP REGISTRATION: the ONE registration journey on this website
+ * ----------------------------------------------------------------------------
+ *  Every registration button and link (header, hero, "How to Register",
+ *  homepage section, footer) goes to `url` with the label `label`.
+ *  Workshops, capacities and open/closed status are managed in the database
+ *  from the admin dashboard (/admin/workshops), NOT here.
+ *  The old Google Form registration was removed; /register redirects here
+ *  (netlify.toml).
  * ------------------------------------------------------------------------- */
 
-// Google Form link. Replace REPLACE_WITH_FORM_ID with the real form link.
-// While it contains "REPLACE_WITH", Register buttons show a friendly
-// "registration opening soon" message instead of opening a broken page.
-const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/REPLACE_WITH_FORM_ID/viewform";
-
-export const registration = {
-  googleFormUrl: GOOGLE_FORM_URL,
-  // Used by every "Register" button that is not tied to a specific program.
-  generalUrl: GOOGLE_FORM_URL,
-  // Message shown when a registration link has not been configured yet.
-  notConfiguredMessage:
-    "Online registration will open soon. Please contact the department by email for details in the meantime.",
+export const workshopRegistration = {
+  url: "/registration/",
+  label: "Workshop Registration", // exact label used by every registration link
+  heading: "Workshop Registration",
+  intro:
+    "Apply online for our hands-on wet lab workshops. Seat availability is shown live, and every application is reviewed and confirmed by the department.",
 };
 
 /* ----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ export const site = {
   // Final public address of the website (no trailing slash). Used for the
   // canonical URL, sitemap, robots.txt and social previews. Update it after
   // Netlify assigns a URL or after connecting a custom domain.
-  url: "https://your-site-name.netlify.app",
+  url: "https://ophthalmicwetlabnmc.netlify.app",
 
   name: "Ophthalmic Wet Lab", // website name
   departmentName: "Department of Ophthalmology",
@@ -84,7 +84,6 @@ export const hero = {
   headline: "Hands-On Ophthalmic Surgical Training",
   supportingText:
     "Evidence-based, competency-driven surgical training in a safe and supervised learning environment.",
-  ctaLabel: "Register for Cataract Training",
   secondaryCtaLabel: "Explore Our Department",
   secondaryCtaHref: "#about",
   facts: [
@@ -185,9 +184,10 @@ export const hodMessage = {
 /* ----------------------------------------------------------------------------
  * 7. TRAINING PROGRAM(S)
  * ----------------------------------------------------------------------------
- *  • fee: a number (e.g. 3000) or null to show "To be announced".
- *  • registrationUrl: optional program-specific form. Leave "" to use the
- *    general registration URL above.
+ *  • fee: a number (e.g. 3000) or null to show "To be announced". The fee
+ *    applies to THIS programme only (not to the wet lab workshops).
+ *  • enquiryNote: shown instead of a registration button. Online
+ *    registration on this website is for the wet lab workshops only.
  *  • duration / dates: OPTIONAL. Only add them once officially confirmed.
  * ------------------------------------------------------------------------- */
 
@@ -207,8 +207,8 @@ export const programs = [
     fee: 3000,
     image: "/images/programs/cataract-surgery-training.webp",
     imageAlt: "Surgeon viewing a magnified cataract procedure on the operating microscope's monitor",
-    registrationUrl: "",
-    ctaLabel: "Register Now",
+    feeNote: "This fee applies to the Cataract Surgery Training only.",
+    enquiryNote: "For enquiries about this programme, please contact the department.",
   },
 ];
 
@@ -263,16 +263,16 @@ export const gallery = {
 
 export const registrationSteps = {
   heading: "How to Register",
-  intro: "Registration for the Cataract Surgery Training takes five simple steps.",
+  intro: "Applying for a wet lab workshop takes five steps.",
   steps: [
-    { title: "Explore the program", text: "Review the Cataract Surgery Training program and its fee." },
-    { title: "Click Register Now", text: "Use any Register button on this website to open the registration form." },
-    { title: "Complete the form", text: "Fill in the registration form with your personal and professional details." },
-    { title: "Pay the training fee", text: "Follow the department's fee payment instructions." },
-    { title: "Await confirmation", text: "Wait for registration confirmation from the department." },
+    { title: "Choose a workshop", text: "Review the workshops and their live seat availability." },
+    { title: "Apply online", text: "Open Workshop Registration and complete the application with your CNIC and PMDC details." },
+    { title: "Receive your reference", text: "An acknowledgement email with your application reference confirms that your application was received." },
+    { title: "Departmental review", text: "Every application is reviewed manually by the department." },
+    { title: "Confirmation", text: "Your seat is confirmed only after approval. You will receive a separate confirmation email." },
   ],
   note:
-    "Registration is subject to departmental confirmation and payment verification.",
+    "Submitting an application does not confirm a seat. Seats are confirmed only after approval by the department.",
   inPersonNote:
     "All training takes place in person in the department's wetlab. This website does not conduct online training.",
 };
@@ -408,14 +408,6 @@ export function isPlaceholderValue(value) {
 /** True if a URL looks real and usable. */
 export function isConfiguredUrl(url) {
   return !isPlaceholderValue(url) && /^https?:\/\//i.test(url.trim());
-}
-
-/** Registration URL for a program (falls back to the general URL). */
-export function getRegistrationUrl(program) {
-  if (program && isConfiguredUrl(program.registrationUrl)) return program.registrationUrl;
-  if (isConfiguredUrl(registration.generalUrl)) return registration.generalUrl;
-  if (isConfiguredUrl(registration.googleFormUrl)) return registration.googleFormUrl;
-  return "";
 }
 
 /** Format a fee using the configured currency. */

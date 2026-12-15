@@ -2911,3 +2911,41 @@ body.nav-open {
     font-size: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   Header: the "Workshop Registration" button is longer than the old
+   "Register" button; slightly tighter spacing on narrow desktops keeps the
+   brand name untruncated.
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .site-nav > .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .site-nav {
+    gap: 1rem;
+  }
+
+  .site-nav__list {
+    gap: 0.85rem;
+  }
+
+  .site-nav__link {
+    font-size: 0.88rem;
+  }
+
+  .site-nav > .btn {
+    padding-inline: 0.9rem;
+  }
+
+  .site-nav > .btn svg {
+    display: none;
+  }
+}

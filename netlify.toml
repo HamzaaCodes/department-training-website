@@ -1,10 +1,48 @@
-# Netlify configuration: static Astro build (no functions, no backend).
+# Netlify configuration
+#   * Static Astro build (public pages stay static) → dist/
+#   * Netlify Functions (registration API + admin API) → netlify/functions/
+#   * No secrets in this file: set them in Netlify → Site configuration →
+#     Environment variables (see .env.example and docs/DEPLOYMENT.md).
+
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Single registration journey: obsolete registration URLs go to Workshop
+# Registration. (The old Google Form flow had no page on this site; /register
+# is the conventional address people may type or have bookmarked.)
+[[redirects]]
+  from = "/register"
+  to = "/registration/"
+  status = 301
+
+[[redirects]]
+  from = "/register/*"
+  to = "/registration/"
+  status = 301
+
+# Admin registration details.
+# Canonical URL: /admin/registrations/view/?id=<uuid>, a real static page, so it
+# needs no rule (see server/lib/admin-urls.mjs).
+# Legacy URL /admin/registrations/<uuid> (links in earlier emails) is rewritten
+# to the same page. `force = true` is required: without it `netlify dev` skips
+# 200 rewrites to pages whenever a framework dev server (Astro) is running, and
+# the request falls through to Astro's 404 page. The page reads the id from the
+# original path. Forcing shadows nothing that is linked: under this path only
+# view/ (rewritten to itself) and the list's index.html exist, and the list is
+# always linked as /admin/registrations/ (not matched by :id).
+[[redirects]]
+  from = "/admin/registrations/:id"
+  to = "/admin/registrations/view/"
+  status = 200
+  force = true
 
 # Long-term caching for fingerprinted build assets
 [[headers]]
@@ -25,3 +63,30 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Admin portal: never indexed, never cached, strict Content Security Policy.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# Registration form: no framing (clickjacking protection).
+[[headers]]
+  for = "/registration/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

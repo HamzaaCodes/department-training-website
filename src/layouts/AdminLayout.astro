@@ -1,0 +1,107 @@
+---
+/**
+ * Admin shell. Pages are static and contain no participant data; everything
+ * is loaded from authenticated /api/* endpoints after the session check.
+ * Always noindex; also blocked in robots.txt and via X-Robots-Tag headers.
+ */
+import "@fontsource-variable/inter";
+import "@fontsource-variable/source-serif-4";
+import "../styles/global.css";
+import "../styles/portal.css";
+import "../styles/admin.css";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/siteConfig.js";
+
+interface Props {
+  title: string;
+  active?: "dashboard" | "registrations" | "workshops" | "reports" | "settings";
+  bare?: boolean; // login / password reset pages
+}
+const { title, active, bare = false } = Astro.props;
+
+const nav = [
+  { key: "dashboard", label: "Dashboard", href: "/admin/", icon: "layers" },
+  { key: "registrations", label: "Registrations", href: "/admin/registrations/", icon: "users" },
+  { key: "workshops", label: "Workshops", href: "/admin/workshops/", icon: "microscope" },
+  { key: "reports", label: "Reports", href: "/admin/reports/", icon: "receipt" },
+  { key: "settings", label: "Settings", href: "/admin/settings/", icon: "shield" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#78001d" />
+    <title>{title} | Admin | {site.name}</title>
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="adm-body">
+    {bare ? (
+      <main class="adm-auth" id="main">
+        <div class="adm-auth__card">
+          <a class="adm-auth__brand" href="/">
+            <img src={site.logo} alt="" width="44" height="44" />
+            <span>
+              <strong>{site.name}</strong>
+              <small>Registration Admin</small>
+            </span>
+          </a>
+          <slot />
+        </div>
+        <p class="adm-auth__foot">Authorised department staff only. Activity is logged.</p>
+      </main>
+    ) : (
+      <div class="adm-shell is-loading" data-admin-shell>
+        <aside class="adm-sidebar" id="adm-sidebar">
+          <a class="adm-brand" href="/admin/">
+            <img src={site.logo} alt="" width="40" height="40" />
+            <span>
+              <strong>{site.name}</strong>
+              <small>Registration Admin</small>
+            </span>
+          </a>
+          <nav aria-label="Admin navigation">
+            <ul class="adm-nav">
+              {nav.map((item) => (
+                <li>
+                  <a class:list={["adm-nav__link", { "is-active": active === item.key }]} href={item.href} aria-current={active === item.key ? "page" : undefined}>
+                    <Icon name={item.icon} />
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a class="adm-nav__link adm-nav__site" href="/" target="_blank" rel="noopener"><Icon name="external" /> View website</a>
+        </aside>
+
+        <div class="adm-main-wrap">
+          <header class="adm-topbar">
+            <button class="adm-menu-btn" type="button" aria-controls="adm-sidebar" aria-expanded="false" data-adm-menu>
+              <Icon name="menu" /><span class="sr-only">Toggle navigation</span>
+            </button>
+            <h1 class="adm-topbar__title">{title}</h1>
+            <div class="adm-user">
+              <span class="adm-user__meta">
+                <strong data-admin-name>…</strong>
+                <small data-admin-role></small>
+              </span>
+              <button type="button" class="btn btn--sm btn--outline" data-logout>Sign out</button>
+            </div>
+          </header>
+          <p class="adm-mode-banner" role="status" data-email-mode-banner hidden></p>
+          <main class="adm-main" id="main" data-admin-main>
+            <div class="adm-loader" aria-live="polite"><span class="adm-spinner" aria-hidden="true"></span> Checking your session…</div>
+            <div class="adm-content">
+              <slot />
+            </div>
+          </main>
+        </div>
+      </div>
+    )}
+  </body>
+</html>

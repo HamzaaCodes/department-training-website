@@ -1,45 +1,24 @@
 ---
 /**
- * Register Now button.
- * - Configured URL  → opens the Google Form in a new tab.
- * - Not configured  → links to #contact and (with JS) shows a friendly notice,
- *   so visitors never land on a broken form URL.
+ * The website's ONE registration button: always "Workshop Registration",
+ * always the online workshop registration page (/registration/).
+ * Label and URL come from `workshopRegistration` in src/data/siteConfig.js
+ * and are deliberately not overridable, so every entry point is identical.
  */
 import Icon from "./Icon.astro";
-import { getRegistrationUrl, registration } from "../data/siteConfig.js";
+import { workshopRegistration } from "../data/siteConfig.js";
 
 interface Props {
-  program?: { title?: string; registrationUrl?: string };
-  label?: string;
   class?: string;
   size?: "sm" | "md" | "lg";
   block?: boolean;
-  /** Append the program title to the accessible label (off when the label already names it). */
-  announceProgram?: boolean;
 }
 
-const { program, label = "Register Now", class: className = "", size = "md", block = false, announceProgram = true } = Astro.props;
-const url = getRegistrationUrl(program);
+const { class: className = "", size = "md", block = false } = Astro.props;
 const classes = ["btn", size !== "md" && `btn--${size}`, block && "btn--block", className].filter(Boolean).join(" ");
-const named = announceProgram && program?.title;
-const accessibleLabel = named ? `${label}: ${program?.title} (opens in a new tab)` : `${label} (opens in a new tab)`;
 ---
 
-{
-  url ? (
-    <a href={url} class={classes} target="_blank" rel="noopener noreferrer" aria-label={accessibleLabel}>
-      {label}
-      <Icon name="arrowRight" />
-    </a>
-  ) : (
-    <a
-      href="#contact"
-      class={classes}
-      data-pending={registration.notConfiguredMessage}
-      aria-label={named ? `${label}: ${program?.title}` : label}
-    >
-      {label}
-      <Icon name="arrowRight" />
-    </a>
-  )
-}
+<a href={workshopRegistration.url} class={classes} data-registration-link>
+  {workshopRegistration.label}
+  <Icon name="arrowRight" />
+</a>

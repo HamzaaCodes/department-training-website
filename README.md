@@ -1,10 +1,11 @@
 # Ophthalmic Wet Lab: Department of Ophthalmology, Nishtar Hospital, Multan
 
-A static, mobile-first information and registration website for the department's **in-person** wetlab surgical training (currently: Cataract Surgery Training, PKR 3,000). Built with [Astro](https://astro.build), plain CSS and a small amount of vanilla JavaScript, and ready for Netlify.
+A mobile-first information website for the department's **in-person** wetlab surgical training, with an integrated **workshop registration portal and admin dashboard**. Built with [Astro](https://astro.build) (static output), plain CSS and vanilla JavaScript, with Netlify Functions, Supabase (PostgreSQL + Auth) and Resend for the portal.
 
-- No backend, no database, no login, no serverless functions.
-- Registration goes through an **external Google Form**.
-- All content lives in **one file**: `src/data/siteConfig.js`.
+- Public pages are static; website content lives in **one file**: `src/data/siteConfig.js`.
+- **Workshop registration portal** at `/registration/` with live seat availability, plus a secure admin dashboard at `/admin/`. Every application is approved manually, and capacity can't be exceeded.
+- Workshops, capacities, applications and email templates live in the **database** and are managed from the admin dashboard.
+- Portal docs: [Architecture](docs/ARCHITECTURE.md) · [Setup & deployment](docs/DEPLOYMENT.md) · [Security & privacy](docs/SECURITY.md)
 
 ---
 
@@ -14,10 +15,13 @@ Requirements: [Node.js](https://nodejs.org) 22.23.4 or newer (Node 24 LTS recomm
 
 ```bash
 npm install        # install dependencies (first time only)
-npm run dev        # start local dev server → http://localhost:4321
+npm run dev        # start local dev server → http://localhost:4321 (static pages only)
 npm run build      # create the production site in dist/
 npm run preview    # preview the production build locally
+npm test           # run the automated test suite (no database needed)
 ```
+
+To run the registration portal locally (pages + API), copy `.env.example` to `.env` with **non-production** values and run `npx netlify-cli dev`. Keep `EMAIL_MODE=mock` so no real email is sent; captured emails are listed with `npm run mail:outbox`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) §6.
 
 ---
 
@@ -25,7 +29,14 @@ npm run preview    # preview the production build locally
 
 ```
 ├── astro.config.mjs        Astro config (static output + sitemap)
-├── netlify.toml            Netlify build settings & headers
+├── netlify.toml            Netlify build settings, functions, rewrite & headers
+├── netlify/functions/      Registration & admin API (one file per endpoint)
+├── server/                 Shared server code: handlers/, lib/ (validation,
+│                           encryption, auth, email, CSV)
+├── supabase/migrations/    Database schema, business-logic functions, RLS, seed data
+├── scripts/create-admin.mjs  Provision administrator accounts (logic in scripts/lib/)
+├── tests/                  Unit, database (PGlite) and end-to-end workflow tests
+├── docs/                   Portal architecture, deployment and security docs
 ├── public/                 Files served as-is
 │   ├── images/             Logo, hero, about, programs/, gallery/, testimonials/
 │   ├── videos/             Self-hosted promo videos (optional)
@@ -37,7 +48,9 @@ npm run preview    # preview the production build locally
     │                       Gallery, RegistrationSteps, Fees, Testimonials,
     │                       Contact, Footer, RegisterButton, Icon, …
     ├── layouts/BaseLayout.astro   SEO meta, Open Graph, schema, header/footer
-    ├── pages/              index, privacy, 404, robots.txt
+    ├── pages/              index, privacy, 404, robots.txt,
+    │                       registration/ (form, success), admin/ (dashboard)
+    ├── layouts/AdminLayout.astro  Admin dashboard shell
     ├── scripts/main.js     Mobile menu, lightbox, notices, scroll reveal
     └── styles/global.css   Design system & all styles
 ```
@@ -51,12 +64,12 @@ Open **`src/data/siteConfig.js`**. It is organised into numbered sections with c
 | What | Where in `siteConfig.js` |
 | --- | --- |
 | Website name, department, institution, site URL, SEO text | `site` |
-| Google Form / registration links | `registration` (top of file) |
+| "Workshop Registration" button text, homepage section text | `workshopRegistration` |
 | Hero text and background images | `hero` |
 | About the Department (official text) | `about` |
 | Our Areas of Expertise (5 specialties, no fees) | `expertise` |
 | Head of Department's welcome message (official text, optional authentic photo) | `hodMessage` |
-| Training program(s): title, description, fee, image, form link | `programsSection`, `programs` |
+| Training program(s): title, description, fee note, image | `programsSection`, `programs` |
 | Currency | `currency` (default `"PKR"`) |
 | Our Training Approach items | `whyChoose` |
 | Gallery photos & videos | `gallery` |
@@ -73,19 +86,17 @@ Open **`src/data/siteConfig.js`**. It is organised into numbered sections with c
 - Empty strings (`""`) hide an item (phone, WhatsApp, social links). The Fees & Payment section stays hidden until `payment.isPlaceholder` is set to `false` with real account details.
 - Empty phone, email, WhatsApp, map and social values are hidden automatically or shown as "to be added". The site never shows a broken link.
 
-### 3.1 Registration URL (Google Form)
+### 3.1 Workshop Registration (the only registration journey)
 
-1. Create the form in Google Forms → **Send** → link icon → copy the link.
-2. In `siteConfig.js`, replace the value of `GOOGLE_FORM_URL`:
-   ```js
-   const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQL.../viewform";
-   ```
-   Every **Register Now** button updates automatically and opens the form in a new tab.
-3. *(Optional)* Give a program its own form by setting that program's `registrationUrl`. Programs with an empty `registrationUrl` use the general link.
+The three wet lab workshops (Suturing on Silicon Pads, Squint Station, Primary Eyelid Laceration and Eyelid Defect Repair) are registered **on this website** at `/registration/`.
 
-While the URL still contains `REPLACE_WITH`, Register buttons show a "registration opening soon" message instead of opening a broken page.
+- Workshop names, capacities and open/closed status: **Admin → Workshops**, not `siteConfig.js`.
+- Applications, approvals, waitlist, fees, emails and CSV reports: **Admin → Registrations / Reports**.
+- Email templates, notification recipients and eligibility rules: **Admin → Settings**.
+- Every registration button on the site (header, mobile menu, hero, homepage section, "How to Register", footer) is labelled **Workshop Registration** and opens `/registration/`. Old `/register` links redirect there. `npm run check:links` fails the build check if any other registration link appears.
+- The Cataract Surgery Training is shown for **information only** (PKR 3,000, which applies to that programme only) with a "contact the department" note. It has no online registration.
 
-> Tip: add a **file-upload** question to your Google Form so participants can upload their payment receipt.
+First-time setup (Supabase, Resend, environment variables, admin accounts) is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ### 3.2 Training programs & fees
 
@@ -221,7 +232,6 @@ Netlify → **Domain management** → **Add a domain** and follow the DNS instru
 - [ ] Hospital / institution name (`site.institutionName`)
 - [ ] Department logo (SVG or PNG)
 - [ ] Final website URL / domain (`site.url`)
-- [ ] Google Form registration link(s), general and/or per program
 - [ ] Department introduction, training objectives, faculty description, facilities list (`about`)
 - [ ] Confirmed list of training programs, with for each one: title, description, duration, fee, dates, photo
 - [ ] Hero background photo (wet-lab / surgical training, landscape)

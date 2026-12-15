@@ -1,0 +1,37 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Workshops" active="workshops">
+  <p class="adm-lead">
+    Capacity and availability are stored in the database and shown live on the public registration page. Only
+    <strong>approved</strong> applications count towards capacity. Capacity cannot be set below the number of approved participants.
+  </p>
+  <div class="adm-workshops" data-workshops><p class="adm-muted">Loading…</p></div>
+  <details class="adm-card adm-add">
+    <summary>Add a workshop</summary>
+    <form class="adm-form-grid" data-add-workshop novalidate>
+      <div class="adm-span-2">
+        <label class="adm-label" for="new-name">Name</label>
+        <input class="adm-input" id="new-name" name="name" required maxlength="200" />
+      </div>
+      <div>
+        <label class="adm-label" for="new-capacity">Maximum capacity</label>
+        <input class="adm-input" id="new-capacity" name="capacity" type="number" min="0" max="10000" required />
+      </div>
+      <div>
+        <label class="adm-label" for="new-threshold">"Limited seats" when remaining ≤</label>
+        <input class="adm-input" id="new-threshold" name="limited_seats_threshold" type="number" min="0" value="2" />
+      </div>
+      <div class="adm-span-2">
+        <label class="adm-label" for="new-desc">Description (optional, shown publicly)</label>
+        <textarea class="adm-input" id="new-desc" name="description" rows="2" maxlength="2000"></textarea>
+      </div>
+      <p class="adm-error adm-span-2" role="alert" data-add-error></p>
+      <div class="adm-span-2"><button class="btn btn--sm" type="submit">Create workshop</button></div>
+    </form>
+  </details>
+  <script>
+    import "../../scripts/admin/workshops.js";
+  </script>
+</AdminLayout>

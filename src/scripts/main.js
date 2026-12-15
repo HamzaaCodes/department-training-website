@@ -39,37 +39,6 @@ desktopQuery.addEventListener("change", (e) => {
   if (e.matches) setNav(false);
 });
 
-/* ---------- Toast for links that are not configured yet ---------- */
-const toast = document.querySelector("[data-toast]");
-const toastText = document.querySelector("[data-toast-text]");
-let toastTimer;
-
-function showToast(message) {
-  if (!toast || !toastText) return;
-  toastText.textContent = message;
-  toast.hidden = false;
-  requestAnimationFrame(() => toast.classList.add("is-visible"));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, 7000);
-}
-
-function hideToast() {
-  if (!toast) return;
-  toast.classList.remove("is-visible");
-  setTimeout(() => {
-    if (!toast.classList.contains("is-visible")) toast.hidden = true;
-  }, 400);
-}
-
-document.querySelector("[data-toast-close]")?.addEventListener("click", hideToast);
-
-document.addEventListener("click", (e) => {
-  const link = e.target.closest("[data-pending]");
-  if (!link) return;
-  e.preventDefault();
-  showToast(link.getAttribute("data-pending"));
-});
-
 /* ---------- Gallery lightbox ---------- */
 const lightbox = document.querySelector("[data-lightbox]");
 const galleryButtons = Array.from(document.querySelectorAll("[data-lightbox-index]"));

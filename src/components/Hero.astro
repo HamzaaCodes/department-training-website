@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import RegisterButton from "./RegisterButton.astro";
-import { hero, programs } from "../data/siteConfig.js";
+import { hero } from "../data/siteConfig.js";
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -33,7 +33,7 @@ import { hero, programs } from "../data/siteConfig.js";
       <h1 class="hero__title" id="hero-title">{hero.headline}</h1>
       <p class="hero__text">{hero.supportingText}</p>
       <div class="hero__actions">
-        <RegisterButton size="lg" label={hero.ctaLabel} program={programs[0]} announceProgram={false} />
+        <RegisterButton size="lg" />
         <a href={hero.secondaryCtaHref} class="btn btn--lg btn--ghost-light">{hero.secondaryCtaLabel}</a>
       </div>
       <ul class="hero__facts">

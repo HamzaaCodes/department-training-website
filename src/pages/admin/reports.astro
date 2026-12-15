@@ -1,0 +1,56 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { DESIGNATIONS, STATUSES } from "../../../server/lib/validation.mjs";
+---
+
+<AdminLayout title="Reports" active="reports">
+  <section class="adm-card no-print" aria-labelledby="export-title">
+    <div class="adm-card__head"><h2 id="export-title">Export registrations (CSV)</h2></div>
+    <form class="adm-form-grid adm-form-grid--4" data-report-form novalidate>
+      <div>
+        <label class="adm-label" for="r-workshop">Workshop</label>
+        <select class="adm-input" id="r-workshop" name="workshop_id" data-report-workshops><option value="">All workshops</option></select>
+      </div>
+      <div>
+        <label class="adm-label" for="r-status">Status</label>
+        <select class="adm-input" id="r-status" name="status">
+          <option value="">All statuses</option>
+          {STATUSES.map((s) => <option value={s}>{s.charAt(0) + s.slice(1).toLowerCase()}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="adm-label" for="r-designation">Designation</label>
+        <select class="adm-input" id="r-designation" name="designation">
+          <option value="">All</option>
+          {DESIGNATIONS.map((d) => <option value={d.value}>{d.label}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="adm-label" for="r-institution">Institution</label>
+        <input class="adm-input" id="r-institution" name="institution" maxlength="100" />
+      </div>
+      <div>
+        <label class="adm-label" for="r-from">Submitted from</label>
+        <input class="adm-input" id="r-from" name="date_from" type="date" />
+      </div>
+      <div>
+        <label class="adm-label" for="r-to">Submitted to</label>
+        <input class="adm-input" id="r-to" name="date_to" type="date" />
+      </div>
+      <div class="adm-span-2 adm-report-actions">
+        <button class="btn btn--sm" type="submit" data-download>Download CSV</button>
+        <button class="btn btn--sm btn--outline" type="button" data-print-list>Printable participant list</button>
+      </div>
+    </form>
+    <p class="adm-hint">
+      Exports include registration number, name, institution, designation, workshop, mobile, email, status and fee status.
+      CNIC and PMDC numbers are <strong>never</strong> included. Every export is recorded in the activity log.
+    </p>
+  </section>
+
+  <section class="print-area" data-print-area aria-live="polite"></section>
+
+  <script>
+    import "../../scripts/admin/reports.js";
+  </script>
+</AdminLayout>

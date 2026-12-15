@@ -1,0 +1,19 @@
+---
+/**
+ * Registration details. Canonical URL: /admin/registrations/view/?id=<uuid>
+ * (see server/lib/admin-urls.mjs). Legacy /admin/registrations/<uuid> links
+ * reach this page through a forced rewrite in netlify.toml.
+ * Data comes only from the authenticated /api/get-registration-details.
+ */
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Application details" active="registrations">
+  <a class="link-btn adm-back" href="/admin/registrations/">← All registrations</a>
+  <div data-detail>
+    <p class="adm-muted">Loading application…</p>
+  </div>
+  <script>
+    import "../../../scripts/admin/registration-detail.js";
+  </script>
+</AdminLayout>

@@ -10,9 +10,10 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# environment
+# environment (never commit secrets; .env.example holds placeholders only)
 .env
 .env.*
+!.env.example
 
 # OS / editor
 .DS_Store
@@ -23,3 +24,6 @@ Thumbs.db
 
 # Netlify local folder
 .netlify/
+
+# Local mock email outbox (EMAIL_MODE=mock); never commit or deploy
+.mail-outbox/

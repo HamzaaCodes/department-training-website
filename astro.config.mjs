@@ -10,7 +10,8 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      // Keep error, admin and post-submission pages out of the sitemap.
+      filter: (page) => !page.includes("/404") && !page.includes("/admin") && !page.includes("/registration/success"),
     }),
   ],
   build: {

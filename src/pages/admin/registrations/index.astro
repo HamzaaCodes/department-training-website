@@ -1,0 +1,83 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { DESIGNATIONS, STATUSES } from "../../../../server/lib/validation.mjs";
+---
+
+<AdminLayout title="Registrations" active="registrations">
+  <form class="adm-filters" data-filters role="search" aria-label="Filter registrations">
+    <div class="adm-filters__search">
+      <label class="adm-label" for="f-search">Search</label>
+      <input class="adm-input" id="f-search" name="search" type="search" placeholder="Name, reference, email, mobile…" maxlength="100" />
+    </div>
+    <div>
+      <label class="adm-label" for="f-workshop">Workshop</label>
+      <select class="adm-input" id="f-workshop" name="workshop_id" data-workshop-filter><option value="">All workshops</option></select>
+    </div>
+    <div>
+      <label class="adm-label" for="f-status">Status</label>
+      <select class="adm-input" id="f-status" name="status">
+        <option value="">All statuses</option>
+        {STATUSES.map((s) => <option value={s}>{s.charAt(0) + s.slice(1).toLowerCase()}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="adm-label" for="f-designation">Designation</label>
+      <select class="adm-input" id="f-designation" name="designation">
+        <option value="">All</option>
+        {DESIGNATIONS.map((d) => <option value={d.value}>{d.label}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="adm-label" for="f-institution">Institution</label>
+      <input class="adm-input" id="f-institution" name="institution" type="text" maxlength="100" />
+    </div>
+    <div>
+      <label class="adm-label" for="f-from">Submitted from</label>
+      <input class="adm-input" id="f-from" name="date_from" type="date" />
+    </div>
+    <div>
+      <label class="adm-label" for="f-to">Submitted to</label>
+      <input class="adm-input" id="f-to" name="date_to" type="date" />
+    </div>
+    <div class="adm-filters__actions">
+      <button class="btn btn--sm" type="submit">Apply</button>
+      <button class="btn btn--sm btn--outline" type="reset" data-reset-filters>Clear</button>
+    </div>
+  </form>
+
+  <section class="adm-card adm-card--flush" aria-labelledby="list-title">
+    <div class="adm-card__head">
+      <h2 id="list-title" data-list-summary aria-live="polite">Registrations</h2>
+      <div class="adm-card__tools">
+        <label class="adm-label adm-label--inline" for="f-size">Per page</label>
+        <select class="adm-input adm-input--sm" id="f-size" data-page-size>
+          <option>25</option><option>50</option><option>100</option>
+        </select>
+      </div>
+    </div>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th scope="col">Application ref.</th>
+            <th scope="col">Participant</th>
+            <th scope="col">Institution</th>
+            <th scope="col">Designation</th>
+            <th scope="col">Workshop</th>
+            <th scope="col">Submitted</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody data-list-body>
+          <tr><td colspan="8" class="adm-muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <nav class="adm-pager" aria-label="Pagination" data-pager></nav>
+  </section>
+
+  <script>
+    import "../../../scripts/admin/registrations.js";
+  </script>
+</AdminLayout>

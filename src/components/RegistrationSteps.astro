@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import RegisterButton from "./RegisterButton.astro";
-import { registrationSteps, programs } from "../data/siteConfig.js";
+import { registrationSteps } from "../data/siteConfig.js";
 ---
 
 <section class="section section--gray" id="register" aria-labelledby="register-title">
@@ -32,7 +32,7 @@ import { registrationSteps, programs } from "../data/siteConfig.js";
         <p><strong>{registrationSteps.note}</strong></p>
         <p class="register-cta__sub"><Icon name="building" />{registrationSteps.inPersonNote}</p>
       </div>
-      <RegisterButton size="lg" program={programs[0]} label="Register Now" />
+      <RegisterButton size="lg" />
     </div>
   </div>
 </section>

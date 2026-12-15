@@ -1,0 +1,28 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Sign in" bare>
+  <h1 class="adm-auth__title">Administrator sign in</h1>
+  <form class="adm-form" data-login-form novalidate>
+    <div class="adm-alert" role="alert" data-login-alert hidden></div>
+    <label class="adm-label" for="login-email">Email</label>
+    <input class="adm-input" id="login-email" name="email" type="email" autocomplete="username" required />
+    <label class="adm-label" for="login-password">Password</label>
+    <input class="adm-input" id="login-password" name="password" type="password" autocomplete="current-password" required />
+    <button class="btn btn--block" type="submit" data-login-submit>Sign in</button>
+  </form>
+  <button type="button" class="link-btn adm-auth__link" data-forgot>Forgot your password?</button>
+
+  <form class="adm-form" data-forgot-form hidden novalidate>
+    <p class="adm-muted">Enter your administrator email address. If it belongs to an admin account, a password reset link will be sent.</p>
+    <label class="adm-label" for="forgot-email">Email</label>
+    <input class="adm-input" id="forgot-email" name="email" type="email" autocomplete="username" required />
+    <button class="btn btn--block" type="submit">Send reset link</button>
+    <button type="button" class="link-btn" data-back-to-login>Back to sign in</button>
+  </form>
+
+  <script>
+    import "../../scripts/admin/login.js";
+  </script>
+</AdminLayout>

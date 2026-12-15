@@ -1,6 +1,5 @@
 ---
 import Icon from "./Icon.astro";
-import RegisterButton from "./RegisterButton.astro";
 import { formatFee } from "../data/siteConfig.js";
 
 interface Props {
@@ -13,8 +12,8 @@ interface Props {
     dates?: string[];
     image?: string;
     imageAlt?: string;
-    registrationUrl?: string;
-    ctaLabel?: string;
+    feeNote?: string;
+    enquiryNote?: string;
   };
   index?: number;
   /** Larger side-by-side layout, used when only one program is offered. */
@@ -61,10 +60,12 @@ const titleId = `program-${program.id}`;
       </dl>
     )}
 
-    <RegisterButton program={program} label={program.ctaLabel || "Register Now"} size={featured ? "lg" : "md"} block={!featured} />
-    <p class="program-card__note">
-      <Icon name="info" />
-      Registration is subject to departmental confirmation and payment verification.
-    </p>
+    {program.feeNote && <p class="program-card__note"><Icon name="info" />{program.feeNote}</p>}
+    {program.enquiryNote && (
+      <p class="program-card__note">
+        <Icon name="mail" />
+        <span>{program.enquiryNote} <a href="#contact">Contact details</a></span>
+      </p>
+    )}
   </div>
 </article>

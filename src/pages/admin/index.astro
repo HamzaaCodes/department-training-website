@@ -1,0 +1,33 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Dashboard" active="dashboard">
+  <div data-dashboard>
+    <div class="adm-alerts" data-dash-alerts></div>
+    <section aria-labelledby="stats-title">
+      <h2 class="adm-section-title" id="stats-title">Applications overview</h2>
+      <div class="adm-stats" data-dash-stats></div>
+    </section>
+
+    <div class="adm-grid-2">
+      <section class="adm-card" aria-labelledby="cap-title">
+        <div class="adm-card__head">
+          <h2 id="cap-title">Workshop capacity</h2>
+          <a class="link-btn" href="/admin/workshops/">Manage workshops</a>
+        </div>
+        <div data-dash-workshops></div>
+      </section>
+      <section class="adm-card" aria-labelledby="recent-title">
+        <div class="adm-card__head">
+          <h2 id="recent-title">Latest applications</h2>
+          <a class="link-btn" href="/admin/registrations/">View all</a>
+        </div>
+        <div data-dash-recent></div>
+      </section>
+    </div>
+  </div>
+  <script>
+    import "../../scripts/admin/dashboard.js";
+  </script>
+</AdminLayout>
