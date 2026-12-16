@@ -6,7 +6,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { readEnv, parseEmailMode } from "../../server/lib/env.mjs";
 import { createMailer, assertEmailConfig, resolveMockDir, redactForCapture, EmailConfigError } from "../../server/lib/mailer.mjs";
 import { validateServerConfig } from "../../server/lib/deps.mjs";
@@ -140,29 +139,6 @@ describe("resend mode (production compatibility)", () => {
     expect(body).toEqual({ from: "Ophthalmic Wet Lab Registration Team <registrations@example.org>", to: ["synthetic.participant@example.org"], subject: "Test subject", html: "<p>Hello</p>", text: "Hello" });
     expect(body).not.toHaveProperty("meta"); // local labels are never sent to Resend
     expect(readdirSync(cwd)).toEqual([]); // nothing captured locally
-  });
-});
-
-describe("create-admin invitation guard", () => {
-  const run = (envOverrides, args) =>
-    spawnSync(process.execPath, ["scripts/create-admin.mjs", "--email", "synthetic.admin@example.org", "--name", "Synthetic Admin", ...args], {
-      env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, SUPABASE_URL: "http://127.0.0.1:9", SUPABASE_SERVICE_ROLE_KEY: "x", ...envOverrides },
-      encoding: "utf8",
-      timeout: 20000,
-    });
-
-  it("refuses --invite in mock mode (and when EMAIL_MODE is unset) before any network call", () => {
-    for (const mode of ["mock", undefined]) {
-      const r = run(mode ? { EMAIL_MODE: mode } : {}, ["--invite"]);
-      expect(r.status, `EMAIL_MODE=${mode}`).toBe(2);
-      expect(r.stderr).toMatch(/Refusing --invite/);
-    }
-  });
-
-  it("allows --invite past the guard only with EMAIL_MODE=resend or --allow-auth-email", () => {
-    // Port 9 is closed, so getting past the guard shows up as a connection failure (exit 1), not exit 2.
-    expect(run({ EMAIL_MODE: "resend" }, ["--invite"]).status).toBe(1);
-    expect(run({ EMAIL_MODE: "mock" }, ["--invite", "--allow-auth-email"]).status).toBe(1);
   });
 });
 

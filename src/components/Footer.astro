@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import SocialLinks from "./SocialLinks.astro";
-import { site, contact, navigation, payment, workshopRegistration, isPlaceholderValue, isConfiguredUrl } from "../data/siteConfig.js";
+import { site, contact, navigation, payment, isPlaceholderValue, isConfiguredUrl } from "../data/siteConfig.js";
 
 const year = new Date().getFullYear();
 const owner = `${site.departmentName}, ${site.institutionName}`;
@@ -26,8 +26,6 @@ const owner = `${site.departmentName}, ${site.institutionName}`;
         <h2 class="footer-title">Quick Links</h2>
         <ul class="footer-links">
           {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href={workshopRegistration.url} data-registration-link>{workshopRegistration.label}</a></li>
-          <li><a href="/#register">How to Register</a></li>
           {!payment.isPlaceholder && <li><a href="/#fees">Fees &amp; Payment</a></li>}
           <li><a href="/privacy/">Privacy Notice</a></li>
           <li><a href="/credits/">Image Credits</a></li>

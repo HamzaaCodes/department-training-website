@@ -5,9 +5,7 @@ import About from "../components/About.astro";
 import Expertise from "../components/Expertise.astro";
 import WelcomeMessage from "../components/WelcomeMessage.astro";
 import Programs from "../components/Programs.astro";
-import WorkshopRegistrationCta from "../components/WorkshopRegistrationCta.astro";
 import WhyChoose from "../components/WhyChoose.astro";
-import RegistrationSteps from "../components/RegistrationSteps.astro";
 import Fees from "../components/Fees.astro";
 import Gallery from "../components/Gallery.astro";
 import Testimonials from "../components/Testimonials.astro";
@@ -30,9 +28,7 @@ import { hero, payment } from "../data/siteConfig.js";
   <Expertise />
   <WelcomeMessage />
   <Programs />
-  <WorkshopRegistrationCta />
   <WhyChoose />
-  <RegistrationSteps />
   {!payment.isPlaceholder && <Fees />}
   <Gallery />
   <Testimonials />

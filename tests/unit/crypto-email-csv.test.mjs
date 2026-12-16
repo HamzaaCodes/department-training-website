@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import { randomBytes } from "node:crypto";
 import { encryptField, decryptField, lookupHash, parseKey, ipBucket, maskValue } from "../../server/lib/crypto.mjs";
 import { composeText, renderEmailHtml, createResendMailer, escapeHtml } from "../../server/lib/email.mjs";
-import { toCsv, csvCell } from "../../server/lib/csv.mjs";
 import { senderAddress, readEnv } from "../../server/lib/env.mjs";
 
 const key = randomBytes(32);
@@ -99,17 +98,3 @@ describe("email rendering", () => {
   });
 });
 
-describe("CSV", () => {
-  it("escapes quotes, commas and newlines", () => {
-    expect(csvCell('a,"b"\nc')).toBe('"a,""b""\nc"');
-  });
-  it("neutralises spreadsheet formulas", () => {
-    expect(csvCell("=HYPERLINK(\"x\")")).toBe("\"'=HYPERLINK(\"\"x\"\")\"");
-    expect(csvCell("+923001234567")).toBe("'+923001234567");
-    expect(csvCell("@cmd")).toBe("'@cmd");
-  });
-  it("builds a CSV with BOM and header", () => {
-    const csv = toCsv([{ key: "a", label: "A" }, { key: "b", label: "B" }], [{ a: 1, b: null }]);
-    expect(csv).toBe("﻿A,B\r\n1,\r\n");
-  });
-});

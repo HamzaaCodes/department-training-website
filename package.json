@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Ophthalmic Wet Lab website with integrated workshop registration and admin portal (Astro + Netlify Functions + Supabase + Resend).",
+  "description": "Ophthalmic Wet Lab website, Department of Ophthalmology, Nishtar Hospital, Multan (Astro, hosted on Netlify).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,7 +12,6 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:concurrency": "vitest run tests/db/concurrency.pg.test.mjs",
-    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.mjs",
     "mail:outbox": "node --env-file-if-exists=.env scripts/mail-outbox.mjs",
     "check:links": "node scripts/check-links.mjs"
   },

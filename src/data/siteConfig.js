@@ -18,22 +18,24 @@
  */
 
 /* ----------------------------------------------------------------------------
- * 1. WORKSHOP REGISTRATION: the ONE registration journey on this website
+ * 1. REGISTRATION (the "Register" buttons)
  * ----------------------------------------------------------------------------
- *  Every registration button and link (header, hero, "How to Register",
- *  homepage section, footer) goes to `url` with the label `label`.
- *  Workshops, capacities and open/closed status are managed in the database
- *  from the admin dashboard (/admin/workshops), NOT here.
- *  The old Google Form registration was removed; /register redirects here
- *  (netlify.toml).
+ *  Every "Register" button on the website behaves the same way:
+ *    • If a Google Form is configured, it opens that form in a new tab.
+ *    • Otherwise it shows the "Registration will open soon." message.
+ *
+ *  To publish the form, set the Netlify environment variable
+ *    PUBLIC_REGISTRATION_FORM_URL = https://docs.google.com/forms/d/e/<id>/viewform
+ *  (or a https://forms.gle/<id> short link) and redeploy. `formUrl` below is
+ *  used only when that variable is not set. Only HTTPS Google Forms addresses
+ *  are accepted (see src/lib/registrationForm.js); anything else is ignored.
  * ------------------------------------------------------------------------- */
 
-export const workshopRegistration = {
-  url: "/registration/",
-  label: "Workshop Registration", // exact label used by every registration link
-  heading: "Workshop Registration",
-  intro:
-    "Apply online for our hands-on wet lab workshops. Seat availability is shown live, and every application is reviewed and confirmed by the department.",
+export const registration = {
+  label: "Register", // exact label of every registration button
+  formUrl: "", // leave empty until the official Google Form exists
+  pendingTitle: "Registration will open soon.",
+  pendingMessage: "We are preparing the registration form. Please check back soon for updates.",
 };
 
 /* ----------------------------------------------------------------------------
@@ -186,8 +188,7 @@ export const hodMessage = {
  * ----------------------------------------------------------------------------
  *  • fee: a number (e.g. 3000) or null to show "To be announced". The fee
  *    applies to THIS programme only (not to the wet lab workshops).
- *  • enquiryNote: shown instead of a registration button. Online
- *    registration on this website is for the wet lab workshops only.
+ *  • enquiryNote: optional line pointing visitors to the contact details.
  *  • duration / dates: OPTIONAL. Only add them once officially confirmed.
  * ------------------------------------------------------------------------- */
 
@@ -258,27 +259,7 @@ export const gallery = {
 };
 
 /* ----------------------------------------------------------------------------
- * 10. REGISTRATION PROCESS
- * ------------------------------------------------------------------------- */
-
-export const registrationSteps = {
-  heading: "How to Register",
-  intro: "Applying for a wet lab workshop takes five steps.",
-  steps: [
-    { title: "Choose a workshop", text: "Review the workshops and their live seat availability." },
-    { title: "Apply online", text: "Open Workshop Registration and complete the application with your CNIC and PMDC details." },
-    { title: "Receive your reference", text: "An acknowledgement email with your application reference confirms that your application was received." },
-    { title: "Departmental review", text: "Every application is reviewed manually by the department." },
-    { title: "Confirmation", text: "Your seat is confirmed only after approval. You will receive a separate confirmation email." },
-  ],
-  note:
-    "Submitting an application does not confirm a seat. Seats are confirmed only after approval by the department.",
-  inPersonNote:
-    "All training takes place in person in the department's wetlab. This website does not conduct online training.",
-};
-
-/* ----------------------------------------------------------------------------
- * 11. FEES & PAYMENT DETAILS
+ * 10. FEES & PAYMENT DETAILS
  * ----------------------------------------------------------------------------
  *  The Fees & Payment section stays HIDDEN while isPlaceholder is true, so no
  *  placeholder bank details are ever shown. Enter the official account details
@@ -313,7 +294,7 @@ export const payment = {
 };
 
 /* ----------------------------------------------------------------------------
- * 12. TESTIMONIALS
+ * 11. TESTIMONIALS
  * ----------------------------------------------------------------------------
  *  The Head of Department's remarks are shown first as an official message.
  *  Add GENUINE, permission-granted trainee feedback to `items` only.
@@ -336,7 +317,7 @@ export const testimonials = {
 };
 
 /* ----------------------------------------------------------------------------
- * 13. CONTACT, TIMINGS & LOCATION
+ * 12. CONTACT, TIMINGS & LOCATION
  * ----------------------------------------------------------------------------
  *  phone / whatsappNumber: leave "" until a verified number is confirmed.
  *    whatsappNumber uses international format, digits only, e.g. "923001234567".
@@ -381,7 +362,7 @@ export const social = {
 };
 
 /* ----------------------------------------------------------------------------
- * 14. NAVIGATION (usually no need to edit)
+ * 13. NAVIGATION (usually no need to edit)
  * ------------------------------------------------------------------------- */
 
 export const navigation = [

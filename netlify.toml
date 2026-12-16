@@ -1,8 +1,11 @@
 # Netlify configuration
-#   * Static Astro build (public pages stay static) → dist/
-#   * Netlify Functions (registration API + admin API) → netlify/functions/
+#   * Static Astro build → dist/
+#   * Netlify Scheduled Functions (data-retention purge, email-queue retry for
+#     records left by the former registration portal) → netlify/functions/
 #   * No secrets in this file: set them in Netlify → Site configuration →
-#     Environment variables (see .env.example and docs/DEPLOYMENT.md).
+#     Environment variables (see .env.example).
+#   * Optional: PUBLIC_REGISTRATION_FORM_URL = an HTTPS Google Forms URL; the
+#     "Register" buttons open it. Unset → "Registration will open soon."
 
 [build]
   command = "npm run build"
@@ -15,33 +18,48 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Single registration journey: obsolete registration URLs go to Workshop
-# Registration. (The old Google Form flow had no page on this site; /register
-# is the conventional address people may type or have bookmarked.)
+# Removed features.
+# The online workshop registration portal and the admin panel were removed.
+# Old registration addresses (bookmarks, earlier emails) go to the home page,
+# where every "Register" button lives. Former admin and API addresses return
+# the site's 404 page; `force = true` makes that hold even if a stale file or
+# function were ever deployed under those paths.
 [[redirects]]
   from = "/register"
-  to = "/registration/"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/register/*"
-  to = "/registration/"
+  to = "/"
   status = 301
 
-# Admin registration details.
-# Canonical URL: /admin/registrations/view/?id=<uuid>, a real static page, so it
-# needs no rule (see server/lib/admin-urls.mjs).
-# Legacy URL /admin/registrations/<uuid> (links in earlier emails) is rewritten
-# to the same page. `force = true` is required: without it `netlify dev` skips
-# 200 rewrites to pages whenever a framework dev server (Astro) is running, and
-# the request falls through to Astro's 404 page. The page reads the id from the
-# original path. Forcing shadows nothing that is linked: under this path only
-# view/ (rewritten to itself) and the list's index.html exist, and the list is
-# always linked as /admin/registrations/ (not matched by :id).
 [[redirects]]
-  from = "/admin/registrations/:id"
-  to = "/admin/registrations/view/"
-  status = 200
+  from = "/registration"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/registration/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/admin"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/404.html"
+  status = 404
   force = true
 
 # Long-term caching for fingerprinted build assets
@@ -64,29 +82,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# Admin portal: never indexed, never cached, strict Content Security Policy.
-[[headers]]
-  for = "/admin/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
-    X-Frame-Options = "DENY"
-    Referrer-Policy = "no-referrer"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
-
-[[headers]]
-  for = "/admin"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
-
-# Registration form: no framing (clickjacking protection).
-[[headers]]
-  for = "/registration/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-
 [[headers]]
   for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex"

@@ -1,0 +1,35 @@
+---
+/**
+ * "Registration will open soon." message, shown by every Register button while
+ * no approved Google Form URL is configured. Rendered once per page by
+ * BaseLayout; behaviour lives in src/scripts/main.js (native <dialog>:
+ * focus is kept inside, Escape closes it, focus returns to the button).
+ */
+import Icon from "./Icon.astro";
+import { registration } from "../data/siteConfig.js";
+import { resolveRegistrationFormUrl } from "../lib/registrationForm.js";
+
+const formUrl = resolveRegistrationFormUrl(import.meta.env, registration.formUrl);
+---
+
+{
+  !formUrl && (
+    <dialog
+      id="register-dialog"
+      class="register-dialog"
+      aria-labelledby="register-dialog-title"
+      aria-describedby="register-dialog-text"
+      data-register-dialog
+    >
+      <div class="register-dialog__panel">
+        <button type="button" class="register-dialog__x" data-register-close aria-label="Close">
+          <Icon name="close" />
+        </button>
+        <span class="register-dialog__icon" aria-hidden="true"><Icon name="calendar" /></span>
+        <h2 class="register-dialog__title" id="register-dialog-title">{registration.pendingTitle}</h2>
+        <p class="register-dialog__text" id="register-dialog-text">{registration.pendingMessage}</p>
+        <button type="button" class="btn register-dialog__close" data-register-close autofocus>Close</button>
+      </div>
+    </dialog>
+  )
+}

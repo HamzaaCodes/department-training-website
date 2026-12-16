@@ -13,52 +13,25 @@ const owner = `${site.departmentName}, ${site.institutionName}`;
   <section class="section">
     <div class="container prose">
       <p>
-        This {site.name} website is operated by the {owner} to provide information about in-person wetlab training and to accept
-        workshop registration applications.
+        This {site.name} website is operated by the {owner} to provide information about in-person wetlab training.
       </p>
 
       <h2>Information we collect on this website</h2>
       <p>
-        Browsing this website does not require an account and does not use advertising or tracking cookies. Personal
-        information is collected only when you submit the online <a href="/registration/">Workshop Registration</a> form.
+        Browsing this website does not require an account and does not use advertising or tracking cookies. The website
+        itself has no forms and does not collect personal information.
       </p>
 
-      <h2>Online workshop registration</h2>
-      <p>When you apply for a workshop we collect:</p>
-      <ul>
-        <li>your full name and father's name;</li>
-        <li>your CNIC / national ID number and PMDC registration number (mandatory, to verify identity and professional eligibility);</li>
-        <li>your designation, year of training and institution;</li>
-        <li>your mobile / WhatsApp number and email address;</li>
-        <li>your selected workshop, surgical experience and learning goals;</li>
-        <li>your declaration and the time of submission.</li>
-      </ul>
+      <h2>Registration</h2>
       <p>
-        <strong>Why:</strong> the department uses this information only to review and process your application, confirm or
-        decline your seat, contact you about the workshop, record fees where applicable, and keep attendance records.
-        Submitting the form does not confirm a seat; every application is reviewed manually.
+        When registration opens, the <strong>Register</strong> buttons on this website will link to an online form hosted by
+        Google Forms. Information you submit there is collected by the department through Google and is used only to
+        process your registration and contact you about the training.
       </p>
       <p>
-        <strong>How it is protected:</strong> your CNIC and PMDC numbers are encrypted before they are stored and can be
-        viewed only by authorised department administrators; each such access is logged. They are never included in emails
-        or in ordinary reports and exports. Access to the registration system is restricted to authorised administrators.
-      </p>
-      <p>
-        <strong>Abuse prevention:</strong> to prevent automated or repeated submissions we keep a pseudonymous (hashed) form
-        of your network address for up to 24 hours. Your actual IP address is not stored with your application.
-      </p>
-      <p>
-        <strong>How long we keep it:</strong> registration records are kept for a limited period (currently two years after
-        submission) and then permanently deleted, unless an application is still pending.
-      </p>
-      <p>
-        <strong>Service providers:</strong> registration data is stored with Supabase (database hosting), the website and its
-        server functions run on Netlify, and emails are delivered through Resend. These providers process data on the
-        department's behalf to operate the service.
-      </p>
-      <p>
-        <strong>Your choices:</strong> you can ask the department to correct your details or to withdraw your application at
-        any time using the contact details below.
+        Applications submitted earlier through this website's former online registration system are kept securely
+        by the department and deleted under its data-retention policy. To ask about, correct or withdraw an earlier
+        application, please contact the department using the details below.
       </p>
 
       <h2>Payments</h2>
@@ -69,10 +42,9 @@ const owner = `${site.departmentName}, ${site.institutionName}`;
 
       <h2>Third-party services</h2>
       <ul>
-        <li>Supabase: secure storage of registration applications.</li>
-        <li>Netlify: website hosting and server functions.</li>
-        <li>Resend: delivery of registration emails.</li>
-        <li>Google Forms: registration for programs that still use an external form (if linked).</li>
+        <li>Netlify: website hosting.</li>
+        <li>Supabase: secure storage of applications submitted through the former online registration system.</li>
+        <li>Google Forms: online registration form (once registration opens).</li>
         <li>Google Maps: embedded location map and location link.</li>
         <li>YouTube: embedded videos (if shown), loaded only when you press play.</li>
       </ul>
@@ -80,8 +52,8 @@ const owner = `${site.departmentName}, ${site.institutionName}`;
 
       <h2>Contact</h2>
       <p>
-        For questions about this notice or your registration data, please contact the department
-        {!isPlaceholderValue(contact.email) ? <>at <a href={`mailto:${contact.email}`}>{contact.email}</a></> : <>using the details on the <a href="/#contact">contact section</a></>}.
+        For questions about this notice or your personal data, please contact the department
+        {!isPlaceholderValue(contact.email) ? <> at <a href={`mailto:${contact.email}`}>{contact.email}</a></> : <>using the details on the <a href="/#contact">contact section</a></>}.
       </p>
       <p><a href="/">← Back to home</a></p>
     </div>

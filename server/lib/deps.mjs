@@ -1,7 +1,7 @@
 /**
- * Production dependencies for the Netlify Functions:
+ * Production dependencies for the scheduled Netlify Functions
+ * (process-email-queue, purge-expired-data):
  *   db.rpc      → Supabase (service role, server only)
- *   auth        → Supabase Auth token verification
  *   mailer      → chosen by EMAIL_MODE (resend | mock | disabled), see mailer.mjs
  * Tests inject their own implementations instead.
  */
@@ -55,31 +55,7 @@ export function productionDeps() {
     db: {
       rpc: (name, args) => supabase.rpc(name, args),
     },
-    auth: {
-      async getUser(token) {
-        const { data, error } = await supabase.auth.getUser(token);
-        if (error || !data?.user) return null;
-        return { id: data.user.id, email: data.user.email };
-      },
-    },
     mailer,
   };
   return cached;
-}
-
-/** Wrap a handler for Netlify's (Request, Context) signature. */
-export function netlifyHandler(handler) {
-  return async (req, context) => {
-    let deps;
-    try {
-      deps = productionDeps();
-    } catch (err) {
-      log.error("Configuration error", { message: err.message });
-      return new Response(JSON.stringify({ ok: false, error: { code: "NOT_CONFIGURED", message: "The registration service is not configured yet." } }), {
-        status: 503,
-        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-      });
-    }
-    return handler(req, deps, context);
-  };
 }

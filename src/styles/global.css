@@ -1381,125 +1381,6 @@ body.nav-open {
 }
 
 /* ==========================================================================
-   Registration steps
-   ========================================================================== */
-.steps {
-  position: relative;
-  display: grid;
-  gap: 1.25rem;
-  counter-reset: step;
-}
-
-.step {
-  position: relative;
-  padding: 1.6rem 1.5rem 1.6rem 5rem;
-  border: 1px solid var(--c-gray-200);
-  border-radius: var(--radius);
-  background: var(--c-white);
-}
-
-.step__num {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.4rem;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--c-primary);
-  color: var(--c-white);
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.step h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.05rem;
-}
-
-.step p {
-  margin: 0;
-  font-size: 0.93rem;
-  color: var(--c-text-muted);
-}
-
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
-  }
-
-  .steps::before {
-    content: "";
-    position: absolute;
-    top: 46px;
-    left: 12%;
-    right: 12%;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, var(--c-primary) 0 8px, transparent 8px 16px);
-    opacity: 0.35;
-  }
-
-  .step {
-    padding: 1.75rem 1.4rem;
-    text-align: center;
-    border: 0;
-    background: transparent;
-  }
-
-  .step__num {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 1.25rem;
-    font-size: 1.35rem;
-    box-shadow: 0 0 0 8px var(--c-gray-50);
-  }
-}
-
-.register-cta {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  align-items: flex-start;
-  margin-top: 2.5rem;
-  padding: 1.75rem;
-  border-left: 4px solid var(--c-accent);
-  border-radius: var(--radius);
-  background: var(--c-white);
-  box-shadow: var(--shadow-sm);
-}
-
-.register-cta p {
-  margin: 0;
-  color: var(--c-text-muted);
-}
-
-.register-cta strong {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--c-text);
-  font-size: 1.05rem;
-}
-
-@media (min-width: 768px) {
-  .register-cta {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2rem 2.25rem;
-  }
-
-  .register-cta .btn {
-    flex-shrink: 0;
-  }
-}
-
-/* ==========================================================================
    Fees & payment
    ========================================================================== */
 .fees-layout {
@@ -2598,37 +2479,133 @@ body.nav-open {
 }
 
 /* ==========================================================================
-   Registration: 5 steps + notes
+   Register button + "Registration will open soon." dialog
    ========================================================================== */
-@media (min-width: 900px) {
-  .steps--5 {
-    grid-template-columns: repeat(5, 1fr);
-  }
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
 
-  .steps--5::before {
-    left: 10%;
-    right: 10%;
-  }
+.program-card__cta {
+  margin-top: 1.5rem;
+}
 
-  .steps--5 .step {
-    padding-inline: 0.9rem;
+body.dialog-open {
+  overflow: hidden;
+}
+
+.register-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--c-white);
+  color: var(--c-text);
+  box-shadow: 0 24px 60px -20px rgb(31 0 8 / 0.55);
+}
+
+.register-dialog::backdrop {
+  background: rgb(30 4 12 / 0.62);
+}
+
+.register-dialog[open] {
+  animation: register-dialog-in 0.22s var(--ease);
+}
+
+/* Fallback for browsers without <dialog>.showModal() */
+.register-dialog[open]:not(:modal) {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+@keyframes register-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
   }
 }
 
-.register-cta__sub {
+@media (prefers-reduced-motion: reduce) {
+  .register-dialog[open] {
+    animation: none;
+  }
+}
+
+.register-dialog__panel {
+  position: relative;
   display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
-  margin-top: 0.5rem !important;
-  font-size: 0.92rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.75rem 1.75rem;
+  border-top: 5px solid var(--c-primary);
+  text-align: center;
 }
 
-.register-cta__sub svg {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin-top: 0.15rem;
+.register-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #f8e8ec;
   color: var(--c-primary);
+}
+
+.register-dialog__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.register-dialog__title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4.5vw, 1.55rem);
+  color: var(--c-primary-dark);
+}
+
+.register-dialog__text {
+  margin: 0 0 1.6rem;
+  color: var(--c-text-muted);
+}
+
+.register-dialog__close {
+  min-width: 9rem;
+}
+
+.register-dialog__x {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-gray-500);
+  cursor: pointer;
+}
+
+.register-dialog__x:hover {
+  background: var(--c-gray-100);
+  color: var(--c-primary-dark);
+}
+
+.register-dialog__x svg {
+  width: 20px;
+  height: 20px;
+}
+
+.register-dialog :focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================

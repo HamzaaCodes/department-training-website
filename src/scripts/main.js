@@ -108,6 +108,51 @@ if (lightbox && galleryButtons.length && typeof lightbox.showModal === "function
   });
 }
 
+/* ---------- Register: "Registration will open soon." dialog ---------- */
+const registerDialog = document.querySelector("[data-register-dialog]");
+if (registerDialog) {
+  let opener = null;
+  const supportsModal = typeof registerDialog.showModal === "function";
+
+  const openDialog = (btn) => {
+    opener = btn;
+    if (header?.classList.contains("is-open")) setNav(false);
+    if (supportsModal) registerDialog.showModal();
+    else registerDialog.setAttribute("open", "");
+    document.body.classList.add("dialog-open");
+    registerDialog.querySelector(".register-dialog__close")?.focus();
+  };
+  const closeDialog = () => {
+    if (supportsModal && registerDialog.open) registerDialog.close();
+    else {
+      registerDialog.removeAttribute("open");
+      onClosed();
+    }
+  };
+  const onClosed = () => {
+    document.body.classList.remove("dialog-open");
+    opener?.focus();
+    opener = null;
+  };
+
+  document.querySelectorAll('[data-register="pending"]').forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openDialog(btn);
+    });
+  });
+  registerDialog.querySelectorAll("[data-register-close]").forEach((btn) => btn.addEventListener("click", closeDialog));
+  // Native <dialog> closes on Escape and fires "close"; the fallback needs a key handler.
+  registerDialog.addEventListener("close", onClosed);
+  registerDialog.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !supportsModal) closeDialog();
+  });
+  // Click on the dimmed backdrop (outside the panel) closes the message.
+  registerDialog.addEventListener("click", (e) => {
+    if (e.target === registerDialog) closeDialog();
+  });
+}
+
 /* ---------- YouTube: load the player only when clicked ---------- */
 document.querySelectorAll("[data-youtube]").forEach((btn) => {
   btn.addEventListener("click", () => {

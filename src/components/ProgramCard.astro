@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import RegisterButton from "./RegisterButton.astro";
 import { formatFee } from "../data/siteConfig.js";
 
 interface Props {
@@ -59,6 +60,8 @@ const titleId = `program-${program.id}`;
         )}
       </dl>
     )}
+
+    <RegisterButton class="program-card__cta" size={featured ? "lg" : "md"} block={!featured} />
 
     {program.feeNote && <p class="program-card__note"><Icon name="info" />{program.feeNote}</p>}
     {program.enquiryNote && (

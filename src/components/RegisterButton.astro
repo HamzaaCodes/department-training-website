@@ -1,12 +1,15 @@
 ---
 /**
- * The website's ONE registration button: always "Workshop Registration",
- * always the online workshop registration page (/registration/).
- * Label and URL come from `workshopRegistration` in src/data/siteConfig.js
- * and are deliberately not overridable, so every entry point is identical.
+ * The website's ONE registration button. Always labelled "Register".
+ *   • Approved Google Form configured → opens it in a new tab.
+ *   • Not configured (or invalid)     → opens the "Registration will open soon."
+ *     dialog (RegisterDialog.astro, rendered once by BaseLayout).
+ * The URL is resolved centrally in src/lib/registrationForm.js; the label and
+ * behaviour are deliberately not overridable so every entry point is identical.
  */
 import Icon from "./Icon.astro";
-import { workshopRegistration } from "../data/siteConfig.js";
+import { registration } from "../data/siteConfig.js";
+import { resolveRegistrationFormUrl } from "../lib/registrationForm.js";
 
 interface Props {
   class?: string;
@@ -16,9 +19,20 @@ interface Props {
 
 const { class: className = "", size = "md", block = false } = Astro.props;
 const classes = ["btn", size !== "md" && `btn--${size}`, block && "btn--block", className].filter(Boolean).join(" ");
+const formUrl = resolveRegistrationFormUrl(import.meta.env, registration.formUrl);
 ---
 
-<a href={workshopRegistration.url} class={classes} data-registration-link>
-  {workshopRegistration.label}
-  <Icon name="arrowRight" />
-</a>
+{
+  formUrl ? (
+    <a href={formUrl} class={classes} target="_blank" rel="noopener noreferrer" data-register="form">
+      {registration.label}
+      <span class="sr-only"> (opens in a new tab)</span>
+      <Icon name="arrowRight" />
+    </a>
+  ) : (
+    <button type="button" class={classes} data-register="pending" aria-haspopup="dialog" aria-controls="register-dialog">
+      {registration.label}
+      <Icon name="arrowRight" />
+    </button>
+  )
+}
